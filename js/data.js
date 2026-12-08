@@ -76,10 +76,13 @@ const profile = {
 };
 
 // TODO: informar mês e ano de início e de término do estágio na Soma Soluções.
+// Cada experiência aparece como um commit. lane 0 é a linha principal; lane 1, uma branch que sai e volta.
 const experience = [
   {
     role: L('Estágio em desenvolvimento de software', 'Software development intern'),
     org: 'Soma Soluções',
+    branch: L('estagio/soma-solucoes', 'internship/soma-solucoes'),
+    lane: 0,
     period: L('1 ano', '1 year'),
     summary: L('Desenvolvimento e manutenção de sistemas desktop em Delphi.', 'Building and maintaining Delphi desktop systems.'),
     points: [
@@ -94,6 +97,8 @@ const experience = [
   {
     role: L('Desenvolvimento full stack', 'Full stack development'),
     org: L('TCC BidXchange', 'BidXchange capstone'),
+    branch: 'feature/bidxchange',
+    lane: 1,
     period: L('Projeto acadêmico', 'Academic project'),
     summary: L(
       'Plataforma web de leilão reverso em Python e Django, desenvolvida em dupla.',
@@ -110,6 +115,9 @@ const experience = [
   {
     role: L('Recreador de festas', 'Party entertainer'),
     org: L('Autônomo', 'Freelance'),
+    branch: L('freelance/recreacao', 'freelance/entertainer'),
+    lane: 0,
+    muted: true,
     period: L('1 ano', '1 year'),
     summary: L(
       'Atendimento ao público, organização de atividades e trabalho em equipe.',
@@ -625,7 +633,12 @@ const ui = {
     portraitAlt: L('Retrato de Rafael Tunes Mathiensen', 'Portrait of Rafael Tunes Mathiensen'),
   },
   hobbies: { title: L('Fora do código', 'Away from code') },
-  experience: { title: L('Experiência', 'Experience') },
+  experience: {
+    title: L('Experiência', 'Experience'),
+    command: L('git log --graph --carreira', 'git log --graph --career'),
+    commits: L('commits', 'commits'),
+    branches: L('branches', 'branches'),
+  },
   case: {
     seal: L('TCC', 'Capstone'),
     by: L('Por', 'By'),
