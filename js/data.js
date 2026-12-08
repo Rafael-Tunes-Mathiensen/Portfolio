@@ -236,11 +236,13 @@ export const events = [
 export const gallery = [
   ['palco', 'Auditório com três convidados no palco e um slide sobre o início da carreira.'],
   ['visita', 'Turma reunida para uma foto de grupo diante de um letreiro da IBM.'],
-  ['laboratorio', 'Estudantes acompanham uma apresentação no laboratório de informática.'],
   ['encontro', 'Grupo de estudantes reunido em uma sala com uma apresentação projetada.'],
   ['plateia', 'Estudantes sentados lado a lado na plateia de um auditório.'],
-  ['slide', 'Apresentação no palco com uma projeção histórica ao fundo.'],
-].map(([file, alt]) => ({ src: 'assets/fotos/' + file + '.webp', alt }));
+].map(([file, alt]) => ({
+  src: 'assets/fotos/' + file + '.webp',
+  thumb: 'assets/fotos/miniaturas/' + file + '.webp',
+  alt,
+}));
 
 export const certificates = [
   {

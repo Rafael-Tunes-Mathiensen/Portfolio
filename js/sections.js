@@ -147,7 +147,7 @@ function sectionEvents() {
     <div class="gallery__header"><h3 id="gallery-title">Álbum de encontros</h3>
       <div class="gallery__thumbs" role="group" aria-label="Escolher foto">
         ${gallery.map((photo, i) => `<button class="gallery__thumb" type="button" aria-controls="gallery-stage" aria-label="Foto ${i+1}. ${photo.alt}" aria-current="${i === 0}">
-          <img src="${photo.src}" loading="lazy" alt="">
+          <img src="${photo.thumb}" loading="lazy" decoding="async" alt="">
         </button>`).join('')}
       </div>
     </div>
