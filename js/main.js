@@ -102,6 +102,10 @@ function applyLanguage(lang) {
 function setTheme(light) {
   const t = content.ui.header;
   document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  // O logo usa quadro branco no tema claro e escuro no tema escuro, inclusive na aba.
+  const logo = light ? './assets/favicon-claro.svg' : './assets/favicon.svg';
+  $('link[rel="icon"]').href = logo;
+  $$('.brand img').forEach((image) => image.setAttribute('src', logo));
   $('#theme').setAttribute('aria-label', light ? t.themeToDark : t.themeToLight);
   $('#theme').setAttribute('aria-pressed', String(light));
   $('meta[name="theme-color"]').content = light ? '#f5f6ed' : '#101310';
