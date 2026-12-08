@@ -14,57 +14,89 @@ function sectionAbout({ profile, ui }) {
     </div>`;
 }
 
-// Hash curto e estável, só decorativo, para cada "commit" da carreira.
-function shortHash(text) {
-  let hash = 2166136261;
-  for (const char of text) hash = Math.imul(hash ^ char.codePointAt(0), 16777619);
-  return (hash >>> 0).toString(16).padStart(8, '0').slice(0, 7);
+// A experiência aparece como um editor: cada trabalho é um arquivo, em modo código ou resumo.
+function experienceView(job, mode, ui) {
+  if (mode === 'code') {
+    const caret = '<span class="xp-ide__caret" aria-hidden="true"></span>';
+    const last = job.code.length - 1;
+    return `<div class="xp-ide__code">${job.code.map((line, i) => `<div style="--i:${i}"><span>${line || ' '}${i === last ? caret : ''}</span></div>`).join('')}</div>`;
+  }
+  return `<div class="xp-ide__summary">
+    <p class="xp-ide__meta">${job.org} · ${job.period}</p>
+    <h3>${job.role}</h3>
+    <p>${job.summary}</p>
+    ${job.points ? `<ul class="xp-ide__points">${tags(job.points)}</ul>` : ''}
+    ${job.stack ? `<ul class="folio-chips">${tags(job.stack)}</ul>` : ''}
+    ${job.link ? `<a class="folio-link xp-ide__link" href="${job.link[1]}">${job.link[0]}${icon('next')}</a>` : ''}
+  </div>`;
 }
 
 function sectionExperience({ experience, ui }) {
   const t = ui.experience;
-  const branches = new Set(experience.map((job) => job.branch)).size;
-  const commits = experience.map((job, index) => {
-    const diff = job.points
-      ? `<ul class="xp-commit__diff">${job.points.map((point, i) => `<li style="--i:${i}"><span aria-hidden="true">+</span>${point}</li>`).join('')}</ul>`
-      : '';
-    return `<li class="xp-commit${job.muted ? ' xp-commit--muted' : ''}" data-lane="${job.lane}">
-      <span class="xp-commit__graph" aria-hidden="true"><i class="xp-commit__fork"></i><i class="xp-commit__lane"></i><i class="xp-commit__merge"></i><i class="xp-commit__node"></i></span>
-      <article class="xp-commit__card">
-        <header class="xp-commit__meta">
-          <span class="xp-commit__hash" aria-hidden="true">${shortHash(job.org + job.role)}</span>
-          <span class="xp-commit__refs" aria-hidden="true">${index === 0 ? '<b>HEAD →</b> ' : ''}<span>${job.branch}</span></span>
-          <span class="xp-commit__period">${job.period}</span>
-        </header>
-        <div class="xp-commit__body">
-          <p class="xp-commit__org">${job.org}</p>
-          <h3>${job.role}</h3>
-          <p class="xp-commit__summary">${job.summary}</p>
-          ${diff}
-          ${job.stack || job.link ? `<div class="xp-commit__foot">${job.stack ? `<ul class="folio-chips">${tags(job.stack)}</ul>` : ''}${job.link ? `<a class="folio-link xp-commit__link" href="${job.link[1]}">${job.link[0]}${icon('next')}</a>` : ''}</div>` : ''}
-        </div>
-      </article>
-    </li>`;
-  }).join('');
+  const files = experience.map((job, i) => `<button class="xp-ide__file" type="button" role="tab" id="xp-file-${i}" aria-controls="xp-view" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-file="${i}">
+      <i style="--badge:${job.badge.color}" aria-hidden="true">${job.badge.label}</i><span>${job.file}</span><small>${job.tag}</small>
+    </button>`).join('');
+  const first = experience[0];
   return `<section id="experiencia" class="folio-section xp"><div class="wrap"><h2>${t.title}</h2>
-    <p class="xp__command"><span class="xp__prompt" aria-hidden="true">❯</span><span aria-hidden="true">${t.command}</span><span class="xp__stats">${experience.length} ${t.commits} · ${branches} ${t.branches}</span></p>
-    <ol class="xp__log">${commits}</ol>
+    <div class="xp-ide">
+      <div class="xp-ide__bar">
+        <span class="xp-ide__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="xp-ide__path">${t.path}</span>
+        <div class="xp-ide__modes" role="group" aria-label="${t.modes}">
+          <button type="button" data-mode="code" aria-pressed="true">&lt;/&gt; ${t.code}</button>
+          <button type="button" data-mode="summary" aria-pressed="false">≡ ${t.summary}</button>
+        </div>
+      </div>
+      <div class="xp-ide__side"><p aria-hidden="true">${t.explorer}</p><div role="tablist" aria-label="${t.files}" aria-orientation="vertical">${files}</div></div>
+      <div class="xp-ide__main">
+        <div class="xp-ide__tabs" aria-hidden="true"><span data-xp-tab>${first.file}</span></div>
+        <div class="xp-ide__view" id="xp-view" role="tabpanel" aria-labelledby="xp-file-0" tabindex="0">${experienceView(first, 'code', ui)}</div>
+        <div class="xp-ide__status" aria-hidden="true"><span data-xp-language>${first.language}</span><span>UTF-8</span><span data-xp-line>${format(t.line, { n: first.code.length })}</span></div>
+      </div>
+    </div>
   </div></section>`;
 }
 
-// Revela cada commit quando ele entra na tela.
-function setupExperience(section, signal) {
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (motion.matches || !('IntersectionObserver' in window)) return;
-  section.classList.add('xp--animate');
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: 0.25 });
-  section.querySelectorAll('.xp-commit').forEach((commit) => observer.observe(commit));
+function setupExperience(section, { experience, ui }, signal) {
+  const t = ui.experience;
+  const files = [...section.querySelectorAll('.xp-ide__file')];
+  const modes = [...section.querySelectorAll('[data-mode]')];
+  const view = section.querySelector('.xp-ide__view');
+  let current = 0;
+  let mode = 'code';
+  function render() {
+    const job = experience[current];
+    files.forEach((file, i) => {
+      file.setAttribute('aria-selected', String(i === current));
+      file.tabIndex = i === current ? 0 : -1;
+    });
+    modes.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+    view.setAttribute('aria-labelledby', files[current].id);
+    view.innerHTML = experienceView(job, mode, ui);
+    section.querySelector('[data-xp-tab]').textContent = job.file;
+    section.querySelector('[data-xp-language]').textContent = mode === 'code' ? job.language : t.summary;
+    section.querySelector('[data-xp-line]').textContent = format(t.line, { n: job.code.length });
+  }
+  files.forEach((file, i) => file.addEventListener('click', () => { current = i; render(); }));
+  section.querySelector('[role=tablist]').addEventListener('keydown', (event) => {
+    const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+    let next;
+    if (event.key in keys) next = (current + keys[event.key] + files.length) % files.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = files.length - 1;
+    else return;
+    event.preventDefault();
+    current = next;
+    render();
+    files[current].focus();
+  });
+  modes.forEach((button) => button.addEventListener('click', () => { mode = button.dataset.mode; render(); }));
+  // O código só começa a ser "digitado" quando o editor aparece na tela.
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    section.classList.add('is-visible');
+    observer.disconnect();
+  }, { threshold: 0.3 });
+  observer.observe(section.querySelector('.xp-ide'));
   signal.addEventListener('abort', () => observer.disconnect());
 }
 
@@ -294,7 +326,7 @@ export function renderSections(content) {
     sectionEducation(content),
     sectionHobbies(content),
   ].join('');
-  setupExperience(container.querySelector('#experiencia'), signal);
+  setupExperience(container.querySelector('#experiencia'), content, signal);
   setupCasePanels(container.querySelector('#bidxchange'), content.tcc, signal);
   setupSkills(container.querySelector('#skills'));
   const activities = container.querySelector('#mentorias');
