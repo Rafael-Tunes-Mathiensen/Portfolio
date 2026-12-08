@@ -1,23 +1,30 @@
-import { comandos } from './data.js';
-
-export function mountAboutTerminal(host, reducedMotion) {
+export function mountAboutTerminal(host, comandos, reducedMotion, text = {}) {
+  const t = {
+    placeholder: 'digite help e tecle enter',
+    input: 'Digite um comando',
+    log: 'Saída do terminal',
+    chips: 'Comandos do terminal',
+    unknown: 'comando não encontrado. Digite help para ver os comandos.',
+    welcome: 'Olá! Digite help ou escolha um comando abaixo.',
+    ...text,
+  };
   const terminal = document.createElement('div');
   terminal.className = 'about-terminal';
   terminal.innerHTML = `
     <div class="about-terminal__window">
       <div class="about-terminal__bar"><span aria-hidden="true"><i></i><i></i><i></i></span>~/rafael</div>
-      <div class="about-terminal__scroll" data-lenis-prevent>
-        <div role="log" aria-live="polite" aria-label="Saída do terminal"></div>
+      <div class="about-terminal__scroll">
+        <div role="log" aria-live="polite" aria-label="${t.log}"></div>
       </div>
       <div class="about-terminal__controls">
         <form>
           <span class="about-terminal__prompt" aria-hidden="true">❯</span>
           <div class="about-terminal__entry">
-            <input aria-label="Digite um comando" placeholder="digite help e tecle enter" autocomplete="off" autocapitalize="off" spellcheck="false">
-            <span class="about-terminal__waiting" aria-hidden="true">digite help e tecle enter&nbsp;<i>.</i><i>.</i><i>.</i></span>
+            <input aria-label="${t.input}" placeholder="${t.placeholder}" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="about-terminal__waiting" aria-hidden="true">${t.placeholder}&nbsp;<i>.</i><i>.</i><i>.</i></span>
           </div>
         </form>
-        <div class="about-terminal__chips" role="group" aria-label="Comandos do terminal"></div>
+        <div class="about-terminal__chips" role="group" aria-label="${t.chips}"></div>
       </div>
     </div>`;
   const scroll = terminal.querySelector('.about-terminal__scroll');
@@ -30,7 +37,6 @@ export function mountAboutTerminal(host, reducedMotion) {
   let draft = '';
   let busy = false;
   let runId = 0;
-  let started = false;
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const follow = () => { scroll.scrollTop = scroll.scrollHeight; };
 
@@ -42,7 +48,7 @@ export function mountAboutTerminal(host, reducedMotion) {
       const link = document.createElement('a');
       link.href = href;
       link.textContent = label;
-      if (href.startsWith('https:')) {
+      if (!href.startsWith('#') && !href.startsWith('mailto:')) {
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
       }
@@ -60,17 +66,16 @@ export function mountAboutTerminal(host, reducedMotion) {
     output.replaceChildren();
   }
 
-  async function execute(value, type = false, intro = false) {
+  async function execute(value, type = false) {
     const name = value.trim().toLowerCase().replace(/\s+/g, ' ');
     if (!name || busy) return;
-    started = true;
     busy = true;
     input.readOnly = true;
     const id = ++runId;
     history.push(value.trim());
     historyIndex = history.length;
     draft = '';
-    if (type && !intro && !reducedMotion.matches) {
+    if (type && !reducedMotion.matches) {
       input.value = '';
       for (const char of name) {
         if (id !== runId) return;
@@ -81,11 +86,11 @@ export function mountAboutTerminal(host, reducedMotion) {
     if (id !== runId) return;
     if (name === 'clear') return clear();
     input.value = '';
-    if (!intro) write('❯ ' + name, 'echo');
+    write('❯ ' + name, 'echo');
     const command = Object.hasOwn(comandos, name) ? comandos[name] : null;
     const lines = name === 'help'
       ? commands.map((key) => key + ' · ' + comandos[key].description)
-      : command?.lines ?? ['comando não encontrado. Digite help para ver os comandos.'];
+      : command?.lines ?? [t.unknown];
     for (const [index, line] of lines.entries()) {
       if (index && !reducedMotion.matches) await wait(120);
       if (id !== runId) return;
@@ -137,11 +142,6 @@ export function mountAboutTerminal(host, reducedMotion) {
     if (location.hash !== link.hash) window.history.pushState(null, '', link.hash);
     target.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
   });
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    observer.disconnect();
-    if (!started) execute('sobre', false, true);
-  });
-  observer.observe(terminal);
+  write(t.welcome, 'echo');
   host.replaceChildren(terminal);
 }

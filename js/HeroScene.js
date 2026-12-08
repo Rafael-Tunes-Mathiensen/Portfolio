@@ -29,7 +29,7 @@ export function mountHeroScene(stage) {
     canvas.remove();
     tip.hidden = true;
     stage.classList.remove('is-loading');
-    fallback.querySelector('[data-scene-status]').textContent = 'Cena 3D indisponível.';
+    fallback.querySelector('[data-scene-status]').textContent = stage.dataset.unavailable || 'Cena 3D indisponível.';
     fallback.hidden = false;
   }
 
@@ -71,7 +71,7 @@ export function mountHeroScene(stage) {
       parent.add(mesh);
       return mesh;
     }
-    const wood = paint('#6b2f6e'), edge = paint('#442345');
+    const wood = paint('#3f3760'), edge = paint('#2a2442');
     solid(desk, cube, wood, 0, -.13, 0, 6.2, .26, 3.15);
     solid(desk, cube, edge, 0, -.32, 0, 5.95, .14, 2.92);
     const monitor = part('projetos', -.48, -.35);
