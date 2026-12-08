@@ -91,9 +91,9 @@ const experience = [
         'Correção de erros e manutenção de código existente, conforme as demandas da equipe.',
         'Fixed bugs and maintained existing code according to the team’s requests.',
       ),
-      L('Trabalho com o banco de dados em PL/SQL.', 'Database work in PL/SQL.'),
+      L('Trabalho com o banco de dados pelo PL/SQL Developer.', 'Database work using PL/SQL Developer.'),
     ],
-    stack: ['Delphi', 'Object Pascal', 'PL/SQL', L('Aplicações desktop', 'Desktop applications')],
+    stack: ['Delphi', 'Object Pascal', 'PL/SQL Developer', L('Aplicações desktop', 'Desktop applications')],
   },
   {
     role: L('Desenvolvimento full stack', 'Full stack development'),
@@ -129,7 +129,7 @@ const experience = [
 
 const skills = {
   groups: [
-    [L('Linguagens', 'Languages'), ['Python', 'Object Pascal', 'Java', 'C++', 'JavaScript', 'SQL', 'PL/SQL']],
+    [L('Linguagens', 'Languages'), ['Python', 'Object Pascal', 'Java', 'C++', 'JavaScript', 'SQL']],
     ['Web', ['Django', 'HTML5', 'CSS3', 'Sass', 'Bootstrap', 'Django Channels']],
     [L('Dados', 'Data'), ['PostgreSQL', 'MySQL', 'Redis', L('Modelagem de dados', 'Data modeling'),
       L('Administração de bancos de dados', 'Database administration')]],
@@ -140,8 +140,8 @@ const skills = {
     soma: {
       short: L('Estágio', 'Internship'),
       label: L('usado no estágio', 'used in the internship'),
-      items: ['Object Pascal', 'SQL', 'PL/SQL', L('Administração de bancos de dados', 'Database administration'),
-        'Delphi', 'PL/SQL Developer', 'Fork'],
+      items: ['Object Pascal', 'SQL', L('Administração de bancos de dados', 'Database administration'),
+        'Delphi', 'PL/SQL Developer', 'Fork', 'Git'],
     },
     tcc: {
       short: 'BidXchange',
@@ -152,8 +152,7 @@ const skills = {
   },
   // Ícones de linha para itens sem marca própria, nas duas línguas.
   glyphs: {
-    SQL: 'database', 'PL/SQL': 'procedure', 'Object Pascal': 'code', 'Django Channels': 'realtime',
-    'PL/SQL Developer': 'window', Fork: 'branch',
+    SQL: 'database', 'Object Pascal': 'code', 'Django Channels': 'realtime',
     'Modelagem de dados': 'diagram', 'Data modeling': 'diagram',
     'Administração de bancos de dados': 'server', 'Database administration': 'server',
   },
@@ -162,6 +161,8 @@ const skills = {
     Java: 'java', 'C++': 'cplusplus', Delphi: 'delphi', Python: 'python', JavaScript: 'javascript',
     HTML5: 'html5', CSS3: 'css3', Sass: 'sass', Bootstrap: 'bootstrap', Django: 'django',
     PostgreSQL: 'postgresql', MySQL: 'mysql', Redis: 'redis', Git: 'git', GitHub: 'github', Vercel: 'vercel',
+    // Ícones extraídos dos próprios programas instalados.
+    Fork: 'fork.png', 'PL/SQL Developer': 'plsqldeveloper.png',
   },
 };
 
@@ -487,7 +488,7 @@ function terminalCommands(lang, p, hobbyList) {
       skills: {
         description: 'Technologies and tools I use.',
         lines: [
-          'Languages · Python, Object Pascal, Java, C++, JavaScript, SQL and PL/SQL.',
+          'Languages · Python, Object Pascal, Java, C++, JavaScript and SQL.',
           'Web · Django, Django Channels, HTML5, CSS3, Sass and Bootstrap.',
           'Data · PostgreSQL, MySQL, Redis, data modeling and database administration.',
           'Tools · Delphi, PL/SQL Developer, Fork, Git, GitHub and Vercel.',
@@ -536,7 +537,7 @@ function terminalCommands(lang, p, hobbyList) {
     skills: {
       description: 'Tecnologias e ferramentas que uso.',
       lines: [
-        'Linguagens · Python, Object Pascal, Java, C++, JavaScript, SQL e PL/SQL.',
+        'Linguagens · Python, Object Pascal, Java, C++, JavaScript e SQL.',
         'Web · Django, Django Channels, HTML5, CSS3, Sass e Bootstrap.',
         'Dados · PostgreSQL, MySQL, Redis, modelagem e administração de bancos.',
         'Ferramentas · Delphi, PL/SQL Developer, Fork, Git, GitHub e Vercel.',

@@ -13,9 +13,6 @@ const shapes = {
   diagram: 'M3 4h7v5H3zM14 4h7v5h-7zM14 15h7v5h-7zM6.5 9v8.5H14M17.5 9v6',
   server: 'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',
   realtime: 'M3 12h4l2.5-6 5 12 2.5-6h4',
-  procedure: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v6m16-6v4M4 12c0 1.7 3.6 3 8 3M4 12v6c0 1.7 3.6 3 8 3m3-5 2 2-2 2m4-4h2',
-  window: 'M3 4h18v16H3zM3 8h18M6 6h.01M9 6h.01M7 12l3 2.5L7 17m5 0h5',
-  branch: 'M6 8v8m12-8c0 5-6 5-12 8M6 3a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm0 13a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM18 3a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z',
 };
 
 export function icon(name) {
