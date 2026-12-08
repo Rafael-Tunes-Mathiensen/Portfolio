@@ -650,6 +650,8 @@
   color: var(--text);
 }
 .case {
+  /* A inclinação 3D dos painéis na entrada não pode criar rolagem lateral. */
+  overflow-x: clip;
   --paper: #f2f0e6;
   --ink: #191d27;
   --case-blue: #2e42af;
