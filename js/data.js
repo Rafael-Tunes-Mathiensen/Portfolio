@@ -150,12 +150,6 @@ const skills = {
         'PostgreSQL', 'Redis', L('Modelagem de dados', 'Data modeling'), 'Git', 'GitHub', 'Vercel'],
     },
   },
-  // Ícones de linha para itens sem marca própria, nas duas línguas.
-  glyphs: {
-    SQL: 'database', 'Object Pascal': 'code', 'Django Channels': 'realtime',
-    'Modelagem de dados': 'diagram', 'Data modeling': 'diagram',
-    'Administração de bancos de dados': 'server', 'Database administration': 'server',
-  },
   // As chaves correspondem aos nomes acima.
   logos: {
     Java: 'java', 'C++': 'cplusplus', Delphi: 'delphi', Python: 'python', JavaScript: 'javascript',
@@ -163,6 +157,10 @@ const skills = {
     PostgreSQL: 'postgresql', MySQL: 'mysql', Redis: 'redis', Git: 'git', GitHub: 'github', Vercel: 'vercel',
     // Ícones extraídos dos próprios programas instalados.
     Fork: 'fork.png', 'PL/SQL Developer': 'plsqldeveloper.png',
+    // Django Channels usa a marca do Django. Os demais não têm logotipo oficial e usam ícones próprios.
+    'Django Channels': 'django', SQL: 'sql', 'Object Pascal': 'objectpascal',
+    'Modelagem de dados': 'modelagem', 'Data modeling': 'modelagem',
+    'Administração de bancos de dados': 'admin-bd', 'Database administration': 'admin-bd',
   },
 };
 

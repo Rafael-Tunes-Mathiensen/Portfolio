@@ -125,7 +125,7 @@ function sectionSkills({ skills, ui }) {
     const file = logo && (logo.includes('.') ? logo : logo + '.svg');
     const mark = logo
       ? `<span class="stack-tile__mark stack-tile__mark--${logo.split('.')[0]}"><img src="./assets/tecnologias/${file}" width="34" height="34" alt="" loading="lazy" decoding="async"></span>`
-      : `<span class="stack-tile__mark">${icon(skills.glyphs[name] ?? 'code')}</span>`;
+      : `<span class="stack-tile__mark">${icon('code')}</span>`;
     const notes = used.map(([, { label }]) => `<span class="sr-only">, ${label}</span>`).join('');
     return `<li class="stack-tile" data-usage="${used.map(([key]) => key).join(' ')}">${mark}<span>${name}${notes}</span></li>`;
   };
