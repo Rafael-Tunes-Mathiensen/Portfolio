@@ -278,15 +278,16 @@ const tcc = {
 
 const projects = [
   {
-    name: 'TrackBox',
-    repo: 'TrackBox',
-    url: github + '/TrackBox',
-    language: 'PHP',
-    subject: L('Coleção musical', 'Music collection'),
-    art: 'vinyl',
+    name: 'Site Pizzaria',
+    repo: 'Site-Pizzaria',
+    url: github + '/Site-Pizzaria',
+    live: 'https://rafael-tunes-mathiensen.github.io/Site-Pizzaria/',
+    language: 'HTML · CSS · JavaScript',
+    subject: L('Landing page', 'Landing page'),
+    art: 'pizza',
     description: L(
-      'Catálogo de CDs, LPs e box sets. Cada disco tem espaço para registrar a gravadora, o ano, os extras e o estado de conservação.',
-      'Catalog of CDs, LPs and box sets. Each record stores its label, year, extras and condition.',
+      'Landing page responsiva para pizzarias artesanais, inspirada em caixas de pizza kraft. Tem pedido online, contato pelo WhatsApp, horário de funcionamento em tempo real e SEO técnico.',
+      'Responsive landing page for artisan pizzerias, inspired by kraft pizza boxes. It has online ordering, WhatsApp contact, live opening hours and technical SEO.',
     ),
   },
   {
@@ -656,7 +657,11 @@ const ui = {
     audienceTitle: L('Funcionalidades por perfil', 'Features by user type'),
     audienceLabel: L('Perfil de usuário', 'User type'),
   },
-  projects: { title: L('Outros projetos', 'Other projects'), link: L('Ver projeto no GitHub', 'View project on GitHub') },
+  projects: {
+    title: L('Outros projetos', 'Other projects'),
+    live: L('Ver site', 'Live site'),
+    code: L('Código no GitHub', 'Source on GitHub'),
+  },
   skills: {
     title: L('Tecnologias', 'Skills'),
     highlight: L('Destacar:', 'Highlight:'),

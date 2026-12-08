@@ -95,13 +95,24 @@ function sectionCase({ tcc, ui }) {
 }
 
 function projectArt(type) {
-  if (type === 'vinyl')
-    return `<img src="assets/trackbox.webp" alt="" width="520" height="484" loading="lazy">`;
+  if (type === 'pizza')
+    return `<svg viewBox="0 0 480 180" aria-hidden="true"><g fill="none" stroke="currentColor" opacity=".35"><path d="M0 150q40-18 80 0t80 0 80 0 80 0 80 0 80 0M0 170q40-18 80 0t80 0 80 0 80 0 80 0 80 0"/></g><g fill="none" stroke="currentColor" stroke-linecap="round" opacity=".45"><path d="M118 70q-8-12 0-24t0-24M362 74q-8-12 0-24t0-24M384 92q-6-9 0-18t0-18"/></g><g transform="translate(163 13) scale(4.8)" shape-rendering="crispEdges"><path d="M2 1h28v1h-28z" fill="#e6ad6a"/><path d="M2 2h28v1h-28zM2 3h28v1h-28z" fill="#c98a4b"/><path d="M2 4h28v1h-28zM1 2h1v2h-1zM30 2h1v2h-1z" fill="#8f5a2c"/><path d="M2 5h1v1h-1zM29 5h1v1h-1zM3 6h1v1h-1zM28 6h1v1h-1zM3 7h1v1h-1zM28 7h1v1h-1zM4 8h1v1h-1zM27 8h1v1h-1zM4 9h1v1h-1zM27 9h1v1h-1zM5 10h1v1h-1zM26 10h1v1h-1zM6 11h1v1h-1zM25 11h1v1h-1zM6 12h1v1h-1zM25 12h1v1h-1zM7 13h1v1h-1zM24 13h1v1h-1zM7 14h1v1h-1zM24 14h1v1h-1zM8 15h1v1h-1zM23 15h1v1h-1zM8 16h1v1h-1zM23 16h1v1h-1zM9 17h1v1h-1zM22 17h1v1h-1zM10 18h1v1h-1zM21 18h1v1h-1zM10 19h1v1h-1zM21 19h1v1h-1zM11 20h1v1h-1zM20 20h1v1h-1zM11 21h1v1h-1zM20 21h1v1h-1zM12 22h1v1h-1zM19 22h1v1h-1zM12 23h1v1h-1zM19 23h1v1h-1zM13 24h1v1h-1zM18 24h1v1h-1zM14 25h1v1h-1zM17 25h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1z" fill="#d99a2b"/><path d="M3 5h26v1h-26zM4 6h24v1h-24zM4 7h24v1h-24zM5 8h22v1h-22zM5 9h22v1h-22zM6 10h20v1h-20zM7 11h18v1h-18zM7 12h18v1h-18zM8 13h16v1h-16zM8 14h16v1h-16zM9 15h14v1h-14zM9 16h14v1h-14zM10 17h12v1h-12zM11 18h10v1h-10zM11 19h10v1h-10zM12 20h8v1h-8zM12 21h8v1h-8zM13 22h6v1h-6zM13 23h6v1h-6zM14 24h4v1h-4zM15 25h2v1h-2zM15 26h2v1h-2z" fill="#f4c65a"/><path d="M7 7h3v3h-3zM18 8h3v3h-3zM12 14h3v3h-3zM19 14h3v3h-3zM14 21h3v3h-3z" fill="#c8412f"/><path d="M7 7h1v1h-1zM18 8h1v1h-1zM12 14h1v1h-1zM19 14h1v1h-1zM14 21h1v1h-1z" fill="#e0644f"/><path d="M23 7h2v1h-2zM9 12h2v1h-2zM16 18h2v1h-2z" fill="#b6f06a"/></g></svg>`;
   return `<svg viewBox="0 0 480 180" aria-hidden="true"><g fill="none" stroke="currentColor" opacity=".4"><path d="m0 153 70-47 47 30 87-59 60 42 80-53 136 94M0 173l80-39 42 19 79-45 69 34 77-47 133 75"/></g><g transform="translate(185 13) scale(4)" shape-rendering="crispEdges"><path d="M25 1h5v6h-2v4h-3v3h-3v3h-3v3h-3v3h-3l-2-2v-3h3v-3h3v-3h3V9h3V6h2z" fill="#d9d5ff"/><path d="M28 4h2v3h-2v4h-3v3h-3v3h-3v3h-3v3h-3v-3h3v-3h3v-3h3v-3h3V8h3z" fill="#a39fef"/><path d="M7 17h3v3h3v3h3v3h-3v-2h-3v-3H7z" fill="#c8fa78"/><path d="M8 23h3v3H8v3H5v-3h3zM3 28h3v3H3z" fill="#a293e2"/></g></svg>`;
 }
 
 function sectionProjects({ projects, ui }) {
-  return `<section id="projetos" class="folio-section"><div class="wrap"><h2>${ui.projects.title}</h2><div class="project-grid">${projects.map((p) => `<article class="project-card tilt"><a href="${p.url}" target="_blank" rel="noopener noreferrer"><div class="project-art project-art--${p.art}">${projectArt(p.art)}</div><div class="project-card__body"><span class="folio-meta" data-language="${p.repo}">${p.language}</span><h3>${p.name}${icon('arrow')}</h3><p>${p.description}</p><span class="project-card__link">${ui.projects.link}</span></div></a></article>`).join('')}</div></div></section>`;
+  const t = ui.projects;
+  const external = 'target="_blank" rel="noopener noreferrer"';
+  const card = (p) => `<article class="project-card tilt">
+      <div class="project-art project-art--${p.art}">${projectArt(p.art)}</div>
+      <div class="project-card__body">
+        <span class="folio-meta"${p.live ? '' : ` data-language="${p.repo}"`}>${p.language}</span>
+        <h3><a class="project-card__main" href="${p.live || p.url}" ${external}>${p.name}</a>${icon('arrow')}</h3>
+        <p>${p.description}</p>
+        <div class="project-card__links">${p.live ? `<a href="${p.live}" ${external}>${t.live}${icon('arrow')}</a>` : ''}<a href="${p.url}" ${external}>${t.code}${icon('arrow')}</a></div>
+      </div>
+    </article>`;
+  return `<section id="projetos" class="folio-section"><div class="wrap"><h2>${t.title}</h2><div class="project-grid">${projects.map(card).join('')}</div></div></section>`;
 }
 
 function sectionSkills({ skills, ui }) {

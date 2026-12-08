@@ -1009,11 +1009,41 @@
   background: var(--panel);
   border-radius: 12px;
 }
-.project-card a {
-  display: block;
-  height: 100%;
+.project-card {
+  position: relative;
+}
+.project-card__main {
   color: inherit;
-  text-decoration: none;
+}
+/* O título cobre o cartão inteiro; os links de baixo ficam acima dele. */
+.project-card__main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.project-card__links {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.4rem;
+  margin-top: 1rem;
+}
+.project-card__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.project-card__links a:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.project-card__links .folio-icon {
+  width: 1em;
+  height: 1em;
 }
 .project-card:focus-within,
 .cert-card:focus-within {
@@ -1030,16 +1060,9 @@
   background: #28213c;
   color: #bca6ef;
 }
-.project-art--vinyl {
-  position: relative;
-  background: radial-gradient(ellipse at center, #52665b, #172a28 75%);
-}
-.project-art--vinyl img {
-  position: absolute;
-  inset: 12% 12% auto;
-  width: 76%;
-  height: 72%;
-  object-fit: contain;
+.project-art--pizza {
+  background: radial-gradient(ellipse at 50% 115%, #6b3f22, #2a1d16 70%);
+  color: #e7a65c;
 }
 .project-art svg {
   display: block;
@@ -1061,7 +1084,6 @@
   margin: 0.3rem 0 0.55rem;
   font-size: clamp(1.6rem, 2.8vw, 2.4rem);
 }
-.project-card__link,
 .cert-card button {
   display: inline-flex;
   margin-top: 1rem;
