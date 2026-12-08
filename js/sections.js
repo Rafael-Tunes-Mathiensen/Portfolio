@@ -2,19 +2,16 @@ import { icon, link, tags, format } from './markup.js';
 import { casePanels, setupCasePanels } from './CaseFlow.js';
 import { galleryMarkup, eventsMarkup, setupEventReader, setupGallery } from './Gallery.js';
 
-function sectionAbout({ profile, hobbies, ui }) {
+function sectionAbout({ profile, ui }) {
   const t = ui.about;
   return `<div class="wrap about-grid">
       <div class="about__portrait"><img src="./${profile.photo}" alt="${t.portraitAlt}" width="420" height="520" loading="lazy"></div>
       <div class="about__copy">
         <h2>${t.title}</h2>
         <p class="folio-lead">${profile.bio}</p>
-        <p>${profile.objective}</p>
-        <dl class="about__facts">${profile.facts.map(([term, value]) => `<div><dt>${term}</dt><dd>${value}</dd></div>`).join('')}</dl>
-        <div class="about__hobbies"><h3>${t.hobbies}</h3><ul class="hobby-chips">${hobbies.map(([label, symbol]) => `<li><img src="./assets/hobbies/${symbol}.svg" alt="" width="28" height="23" loading="lazy">${label}</li>`).join('')}</ul></div>
+        <div id="about-terminal"></div>
       </div>
-    </div>
-    <div class="wrap about__terminal"><div class="about__terminal-head"><h3>${t.terminalTitle}</h3><p>${t.terminalHint}</p></div><div id="about-terminal"></div></div>`;
+    </div>`;
 }
 
 function sectionExperience({ experience, ui }) {
@@ -69,23 +66,39 @@ function sectionProjects({ projects, ui }) {
 }
 
 function sectionSkills({ skills, ui }) {
+  const t = ui.skills;
   const usage = Object.entries(skills.usage);
-  const marks = (name) => {
+  const tile = (name) => {
     const used = usage.filter(([, { items }]) => items.includes(name));
-    if (!used.length) return '';
-    return `<span class="skills__usage">${used.map(([key, { label }]) => `<i class="skills__dot skills__dot--${key}" title="${label}"></i><span class="sr-only">${label}</span>`).join('')}</span>`;
+    const logo = skills.logos[name];
+    const mark = logo
+      ? `<span class="stack-tile__mark stack-tile__mark--${logo}"><img src="./assets/tecnologias/${logo}.svg" width="34" height="34" alt="" loading="lazy" decoding="async"></span>`
+      : `<span class="stack-tile__mark">${icon(skills.glyphs[name] ?? 'code')}</span>`;
+    const notes = used.map(([, { label }]) => `<span class="sr-only">, ${label}</span>`).join('');
+    return `<li class="stack-tile" data-usage="${used.map(([key]) => key).join(' ')}">${mark}<span>${name}${notes}</span></li>`;
   };
-  const renderGroup = ([label, items]) => {
-    const brands = items.filter((name) => skills.logos[name]);
-    const others = items.filter((name) => !skills.logos[name]);
-    const tiles = brands.map((name) => {
-      const logo = skills.logos[name];
-      return `<li class="skills__item"><img class="skills__logo skills__logo--${logo}" src="./assets/tecnologias/${logo}.svg" width="42" height="42" alt="" loading="lazy" decoding="async"><span>${name}</span>${marks(name)}</li>`;
-    }).join('');
-    return `<div class="skills__group"><h3>${label}</h3><ul class="skills__marks">${tiles}</ul>${others.length ? `<ul class="skills__fields">${others.map((name) => `<li>${name}${marks(name)}</li>`).join('')}</ul>` : ''}</div>`;
-  };
-  const legend = usage.map(([key, { label }]) => `<li><i class="skills__dot skills__dot--${key}" aria-hidden="true"></i>${label}</li>`).join('');
-  return `<section id="skills" class="folio-section skills"><div class="wrap"><h2>${ui.skills.title}</h2><div class="skills__groups">${skills.groups.map(renderGroup).join('')}</div><ul class="skills__legend">${legend}</ul></div></section>`;
+  const rows = skills.groups.map(([label, items], i) => `<div class="stack-row">
+      <div class="stack-row__label"><span class="folio-meta">${String(i + 1).padStart(2, '0')}</span><h3>${label}</h3></div>
+      <ul class="stack-row__items">${items.map(tile).join('')}</ul>
+    </div>`).join('');
+  const filters = [['all', t.all], ...usage.map(([key, { short }]) => [key, short])]
+    .map(([key, label]) => `<button type="button" data-usage-filter="${key}" aria-pressed="${key === 'all'}">${label}</button>`).join('');
+  return `<section id="skills" class="folio-section stack"><div class="wrap"><h2>${t.title}</h2>
+    <div class="stack__toolbar" role="group" aria-label="${t.filterLabel}"><span aria-hidden="true">${t.highlight}</span>${filters}</div>
+    <div class="stack__rows">${rows}</div>
+  </div></section>`;
+}
+
+function setupSkills(section) {
+  const buttons = [...section.querySelectorAll('[data-usage-filter]')];
+  const tiles = [...section.querySelectorAll('.stack-tile')];
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    const key = button.dataset.usageFilter;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    if (key === 'all') delete section.dataset.highlight;
+    else section.dataset.highlight = key;
+    tiles.forEach((tile) => tile.classList.toggle('is-match', tile.dataset.usage.split(' ').includes(key)));
+  }));
 }
 
 function certMeta(c, ui) {
@@ -97,6 +110,10 @@ function certImage(c, ui, large = false) {
 }
 function certCard(c, ui) {
   return `<article class="cert-card tilt"><div class="cert-card__preview">${certImage(c, ui)}</div><div class="cert-card__body"><span class="folio-meta">${c.issuer}</span><h4>${c.title}</h4><p>${certMeta(c, ui)}</p><button type="button" data-open-cert="${c.id}">${ui.openCert} ${icon('next')}</button></div></article>`;
+}
+
+function sectionHobbies({ hobbies, ui }) {
+  return `<section id="hobbies" class="folio-section"><div class="wrap"><h2>${ui.hobbies.title}</h2><ul class="hobbies">${hobbies.map(([label, symbol]) => `<li><span class="hobbies__stage"><img src="assets/hobbies/${symbol}.svg" alt="" loading="lazy" width="96" height="78"></span><span>${label}</span></li>`).join('')}</ul></div></section>`;
 }
 
 function sectionEducation({ profile, certificates, events, gallery, ui }) {
@@ -223,8 +240,10 @@ export function renderSections(content) {
     sectionProjects(content),
     sectionSkills(content),
     sectionEducation(content),
+    sectionHobbies(content),
   ].join('');
   setupCasePanels(container.querySelector('#bidxchange'), content.tcc, signal);
+  setupSkills(container.querySelector('#skills'));
   const activities = container.querySelector('#mentorias');
   setupEventReader(activities, content.ui.education);
   setupGallery(activities, content.ui.education, signal);

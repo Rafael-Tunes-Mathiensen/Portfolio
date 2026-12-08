@@ -66,12 +66,6 @@ const profile = {
     'Procuro uma vaga de desenvolvedor júnior ou de estágio em desenvolvimento de software, onde eu possa aplicar o que já construí e aprender com uma equipe.',
     'I am looking for a junior developer or software development internship role where I can apply what I have built and learn from a team.',
   ),
-  facts: [
-    [L('Local', 'Location'), L('Araras – SP', 'Araras, Brazil')],
-    [L('Formação', 'Education'), L('ADS · Fatec', 'Systems Analysis · Fatec')],
-    [L('Experiência', 'Experience'), L('1 ano de estágio em Delphi', '1-year Delphi internship')],
-    [L('Foco', 'Focus'), L('Python, Django e SQL', 'Python, Django and SQL')],
-  ],
   school: 'Fatec',
   degree: L('Análise e Desenvolvimento de Sistemas', 'Systems Analysis and Development'),
   schoolDescription: L(
@@ -134,14 +128,21 @@ const skills = {
   ],
   // Onde cada tecnologia já foi usada na prática.
   usage: {
-    soma: { label: L('Usado no estágio', 'Used in the internship'), items: ['Delphi'] },
+    soma: { short: L('Estágio', 'Internship'), label: L('usado no estágio', 'used in the internship'), items: ['Delphi'] },
     tcc: {
-      label: L('Usado no BidXchange', 'Used in BidXchange'),
+      short: 'BidXchange',
+      label: L('usado no BidXchange', 'used in BidXchange'),
       items: ['Python', 'JavaScript', 'Django', 'HTML5', 'CSS3', 'Sass', 'Bootstrap', 'Django Channels',
         'PostgreSQL', 'Redis', L('Modelagem de dados', 'Data modeling'), 'Git', 'GitHub', 'Vercel'],
     },
   },
-  // As chaves correspondem aos nomes acima. Itens sem marca própria aparecem como texto.
+  // Ícones de linha para itens sem marca própria, nas duas línguas.
+  glyphs: {
+    SQL: 'database', 'Django Channels': 'realtime',
+    'Modelagem de dados': 'diagram', 'Data modeling': 'diagram',
+    'Administração de bancos de dados': 'server', 'Database administration': 'server',
+  },
+  // As chaves correspondem aos nomes acima.
   logos: {
     Java: 'java', 'C++': 'cplusplus', Delphi: 'delphi', Python: 'python', JavaScript: 'javascript',
     HTML5: 'html5', CSS3: 'css3', Sass: 'sass', Bootstrap: 'bootstrap', Django: 'django',
@@ -593,6 +594,7 @@ const ui = {
     ['formacao', L('Formação', 'Education')],
     ['certificados', L('Certificados', 'Certificates')],
     ['mentorias', L('Mentorias, palestras e visitas', 'Mentorships, talks and visits')],
+    ['hobbies', L('Fora do código', 'Away from code')],
     ['contato', L('Contato', 'Contact')],
   ],
   hero: {
@@ -621,10 +623,8 @@ const ui = {
   about: {
     title: L('Sobre mim', 'About me'),
     portraitAlt: L('Retrato de Rafael Tunes Mathiensen', 'Portrait of Rafael Tunes Mathiensen'),
-    hobbies: L('Fora do código', 'Away from code'),
-    terminalTitle: L('Prefere explorar pelo terminal?', 'Prefer exploring from a terminal?'),
-    terminalHint: L('Digite help ou escolha um dos comandos abaixo.', 'Type help or pick one of the commands below.'),
   },
+  hobbies: { title: L('Fora do código', 'Away from code') },
   experience: { title: L('Experiência', 'Experience') },
   case: {
     seal: L('TCC', 'Capstone'),
@@ -644,7 +644,12 @@ const ui = {
     audienceLabel: L('Perfil de usuário', 'User type'),
   },
   projects: { title: L('Outros projetos', 'Other projects'), link: L('Ver projeto no GitHub', 'View project on GitHub') },
-  skills: { title: L('Tecnologias', 'Skills') },
+  skills: {
+    title: L('Tecnologias', 'Skills'),
+    highlight: L('Destacar:', 'Highlight:'),
+    filterLabel: L('Destacar tecnologias por uso', 'Highlight skills by use'),
+    all: L('Todas', 'All'),
+  },
   education: {
     locale: L('pt-BR', 'en-US'),
     title: L('Formação', 'Education'),
