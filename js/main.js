@@ -216,132 +216,23 @@ document.addEventListener(
 );
 scrollState();
 
-// Core navigation and content are ready before optional motion libraries load.
-function loadScript(src) {
-  return new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = src;
-    script.onload = resolve;
-    script.onerror = reject;
-    document.head.append(script);
-  });
-}
-async function enhanceMotion() {
-  if (reduced.matches) return;
-  try {
-    await Promise.all([
-      loadScript('https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js').then(() =>
-        loadScript('https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js'),
-      ),
-      loadScript('https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.min.js'),
-    ]);
-    if (reduced.matches) return;
-    const { gsap, ScrollTrigger, Lenis } = window;
-    gsap.registerPlugin(ScrollTrigger);
-    const lenis = new Lenis({
-      anchors: false,
-      prevent: (el) => Boolean(el.closest('dialog,[data-lenis-prevent]')),
-    });
-    lenis.on('scroll', ScrollTrigger.update);
-    const tick = (t) => lenis.raf(t * 1000);
-    gsap.ticker.add(tick);
-    const ctx = gsap.context(() => {
-      for (const section of sections.filter((s) => s.id !== 'inicio' && s.id !== 'sobre')) {
-        const nodes = section.querySelectorAll('h2');
-        if (nodes.length)
-          gsap.from(nodes, {
-            y: 12,
-            opacity: 0.72,
-            duration: 0.48,
-            stagger: 0.06,
-            scrollTrigger: { trigger: section, start: 'top 94%', once: true },
-            clearProps: 'transform,opacity',
-          });
-      }
-    });
-    reduced.addEventListener(
-      'change',
-      () => {
-        ctx.revert();
-        gsap.ticker.remove(tick);
-        lenis.destroy();
-      },
-      { once: true },
-    );
-  } catch {
-    /* Navegação e rolagem nativas continuam disponíveis. */
-  }
-}
 function syncMotionPreference() {
   document.body.classList.toggle('motion-paused', reduced.matches);
   document.dispatchEvent(new Event('portfolio-motion'));
 }
 syncMotionPreference();
 reduced.addEventListener('change', syncMotionPreference);
-if (precise.matches && !reduced.matches) {
-  const cursor = $('.cursor');
-  let releaseTimer;
-  let pressedAt;
-  window.addEventListener('pointerdown', (event) => {
-    if (event.pointerType !== 'mouse' || event.button !== 0) return;
-    clearTimeout(releaseTimer);
-    pressedAt = performance.now();
-    cursor.classList.add('is-pressed');
-  });
-  for (const type of ['pointerup', 'pointercancel', 'blur']) {
-    window.addEventListener(type, () => {
-      if (!cursor.classList.contains('is-pressed')) return;
-      clearTimeout(releaseTimer);
-      releaseTimer = setTimeout(() => cursor.classList.remove('is-pressed'),
-        Math.max(0, 150 - (performance.now() - pressedAt)));
-    });
-  }
-  let x = 0,
-    y = 0,
-    tx = 0,
-    ty = 0,
-    frame = 0,
-    over = false;
-  function follow() {
-    x += (tx - x) * 0.28;
-    y += (ty - y) * 0.28;
-    cursor.style.transform =
-      'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%) scale(' + (over ? 2.1 : 1) + ')';
-    frame = Math.abs(x - tx) + Math.abs(y - ty) > 0.5 ? requestAnimationFrame(follow) : 0;
-  }
-  document.addEventListener(
-    'pointermove',
-    (e) => {
-      if (e.pointerType !== 'mouse' || reduced.matches) {
-        cursor.classList.remove('is-visible');
-        return;
-      }
-      if (!cursor.classList.contains('is-visible')) {
-        x = e.clientX;
-        y = e.clientY;
-      }
-      tx = e.clientX;
-      ty = e.clientY;
-      over = Boolean(e.target.closest('a,button,select'));
-      cursor.classList.add('is-visible');
-      cursor.classList.toggle('is-over', over);
-      if (!frame) frame = requestAnimationFrame(follow);
-    },
-    { passive: true },
-  );
-  document.documentElement.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
+if (precise.matches) {
   for (const el of $$('.magnetic')) {
     el.onpointermove = (e) => {
       if (reduced.matches) return;
       const r = el.getBoundingClientRect();
       el.style.translate =
-        ((e.clientX - r.left) / r.width - 0.5) * 7 +
+        ((e.clientX - r.left) / r.width - 0.5) * 4 +
         'px ' +
-        ((e.clientY - r.top) / r.height - 0.5) * 5 +
+        ((e.clientY - r.top) / r.height - 0.5) * 4 +
         'px';
     };
     el.onpointerleave = () => el.style.removeProperty('translate');
   }
 }
-// Scroll enhancements are needed only after the visitor starts exploring.
-window.addEventListener('scroll', enhanceMotion, { once: true, passive: true });

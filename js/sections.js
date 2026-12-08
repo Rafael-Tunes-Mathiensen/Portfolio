@@ -38,10 +38,6 @@ function tags(items) {
 function filters(name, items) {
   return `<div class="folio-filters" role="group" aria-label="Filtrar ${name}">${['Todos', ...items].map((v, i) => `<button type="button" data-filter="${v}" aria-pressed="${i === 0}">${v}</button>`).join('')}</div>`;
 }
-function marquee(items) {
-  const group = `<ul>${tags(items)}</ul>`;
-  return `<div class="folio-marquee"><div class="folio-marquee__track">${group}<ul aria-hidden="true">${tags(items)}</ul></div></div>`;
-}
 function sectionSkills() {
   const groups = [
     ['Conhecimentos', skills.declared, 'declared'],
@@ -138,11 +134,6 @@ function sectionProjects() {
 }
 function sectionEvents() {
   const categories = ['Mentoria', 'Palestra', 'Visita', 'Monitoria'];
-  const metrics = [
-    ['Mentoria', 'ciclos de mentoria'],
-    ['Palestra', 'palestra'],
-    ['Visita', 'visita técnica'],
-  ];
   const album = gallery.length ? `<section class="gallery" aria-labelledby="gallery-title" aria-roledescription="carrossel">
     <div class="gallery__header"><h3 id="gallery-title">Álbum de encontros</h3>
       <div class="gallery__thumbs" role="group" aria-label="Escolher foto">
@@ -165,12 +156,6 @@ function sectionEvents() {
     </div>
     </section>` : '';
   return `<section id="mentorias" class="folio-section"><div class="wrap"><h2>Mentorias e palestras</h2>
-    <div class="events__metrics">${metrics
-      .map(([cat, label]) => {
-        const n = events.filter((e) => e.category === cat && e.count).length;
-        return `<span><b data-count="${n}">${n}</b> ${label}</span>`;
-      })
-      .join('')}</div>
     ${album}<div class="events__timeline"><div class="events__reader" role="region" aria-label="Relatos das atividades">
     <div class="events__list">${events.map((e) => `<article class="event" data-category="${e.category}"><div class="folio-meta">${[e.category, e.date].filter(Boolean).join(' · ')}</div><h3>${e.title}</h3>${e.org ? `<strong>${e.org}</strong>` : ''}<p>${e.body}</p></article>`).join('')}</div>
     <div class="events__controls">
@@ -197,9 +182,8 @@ function certCard(c) {
 }
 function sectionCerts() {
   const categories = [...new Set(certificates.map((c) => c.category))];
-  const issuers = [...new Set(certificates.map((c) => c.issuer))];
-  return `<section id="certificados" class="folio-section"><div class="wrap"><h2>Certificados <sup data-count="${certificates.length}">${certificates.length}</sup></h2><div class="certs__controls">${filters('certificados', categories)}<label>Ordenar <select aria-label="Ordenar certificados por data"><option value="desc">Mais recentes</option><option value="asc">Mais antigos</option></select></label></div><div class="cert-grid"></div><div class="certs__issuers">${marquee(issuers)}</div>
-    <dialog class="cert-dialog" aria-labelledby="cert-title" data-lenis-prevent><div class="cert-dialog__header"><div><h3 id="cert-title"></h3><p></p></div><button data-close-cert aria-label="Fechar certificado">${icon('close')}</button></div><div class="cert-dialog__content"></div></dialog></div></section>`;
+  return `<section id="certificados" class="folio-section"><div class="wrap"><h2>Certificados</h2><div class="certs__controls">${filters('certificados', categories)}<label>Ordenar <select aria-label="Ordenar certificados por data"><option value="desc">Mais recentes</option><option value="asc">Mais antigos</option></select></label></div><div class="cert-grid"></div>
+    <dialog class="cert-dialog" aria-labelledby="cert-title"><div class="cert-dialog__header"><div><h3 id="cert-title"></h3><p></p></div><button data-close-cert aria-label="Fechar certificado">${icon('close')}</button></div><div class="cert-dialog__content"></div></dialog></div></section>`;
 }
 function sectionHobbies() {
   return `<section id="hobbies" class="folio-section"><div class="wrap"><h2>Fora do código</h2><ul class="hobbies">${hobbies.map(([label, symbol]) => `<li><span class="hobbies__stage"><img src="assets/hobbies/${symbol}.svg" alt="" loading="lazy" width="96" height="78"></span><span>${label}</span></li>`).join('')}</ul></div></section>`;
@@ -461,28 +445,6 @@ function setupCerts(section) {
 }
 function setupMotion(container) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!motion.matches && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries
-          .filter((e) => e.isIntersecting)
-          .forEach(({ target }) => {
-            observer.unobserve(target);
-            const version = target.dataset.version?.split('.');
-            const finalValue = Number(target.dataset.count ?? version?.[0]);
-            const start = performance.now();
-            const tick = (now) => {
-              const fraction = motion.matches ? 1 : Math.min(1, (now - start) / 550);
-              const current = Math.round(finalValue * (1 - (1 - fraction) ** 2));
-              target.textContent = version ? [current, ...version.slice(1)].join('.') : String(current);
-              if (fraction < 1) requestAnimationFrame(tick);
-            };
-            requestAnimationFrame(tick);
-          }),
-      { threshold: 0.6 },
-    );
-    container.querySelectorAll('[data-count],[data-version]').forEach((el) => observer.observe(el));
-  }
   container.addEventListener(
     'pointermove',
     (e) => {
@@ -492,8 +454,8 @@ function setupMotion(container) {
       const box = card.getBoundingClientRect();
       const x = (e.clientX - box.left) / box.width,
         y = (e.clientY - box.top) / box.height;
-      card.style.setProperty('--rx', (0.5 - y) * 5 + 'deg');
-      card.style.setProperty('--ry', (x - 0.5) * 5 + 'deg');
+      card.style.setProperty('--rx', (0.5 - y) * 4 + 'deg');
+      card.style.setProperty('--ry', (x - 0.5) * 4 + 'deg');
       card.style.setProperty('--spot-x', x * 100 + '%');
       card.style.setProperty('--spot-y', y * 100 + '%');
     },

@@ -6,7 +6,7 @@ export function mountAboutTerminal(host, reducedMotion) {
   terminal.innerHTML = `
     <div class="about-terminal__window">
       <div class="about-terminal__bar"><span aria-hidden="true"><i></i><i></i><i></i></span>~/rafael</div>
-      <div class="about-terminal__scroll" data-lenis-prevent>
+      <div class="about-terminal__scroll">
         <div role="log" aria-live="polite" aria-label="Saída do terminal"></div>
       </div>
       <div class="about-terminal__controls">

@@ -524,7 +524,6 @@ h2 {
 .social-link:is(:hover, :focus-visible) .social-link__logo::after { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
   .social-link { cursor: url("../assets/redes/cursor-pixel.svg") 3 2, pointer; }
-  body:has(.social-link:hover) .cursor { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   body:not(.motion-paused) .social-link__logo { transition: transform .24s cubic-bezier(.2,.85,.25,1.2), color .18s ease; }
@@ -654,44 +653,6 @@ h2 {
   z-index: 50;
   pointer-events: none;
 }
-.cursor {
-  display: none;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .cursor.is-visible {
-    position: fixed;
-    display: block;
-    z-index: 45;
-    width: 13px;
-    height: 13px;
-    border: 1px solid var(--accent);
-    border-radius: 50%;
-    pointer-events: none;
-    left: 0;
-    top: 0;
-  }
-  .cursor.is-over {
-    background: color-mix(in srgb, var(--accent) 16%, transparent);
-  }
-  .cursor::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--accent);
-    transform: scale(0);
-    transition: transform 160ms ease;
-  }
-  .cursor.is-visible { transition: width 120ms ease, height 120ms ease; }
-  .cursor.is-visible.is-pressed { width: 10px; height: 10px; }
-  .cursor.is-pressed::after { transform: scale(1); }
-}
 @media (max-width: 840px) {
   .nav {
     gap: 14px;
@@ -782,6 +743,21 @@ h2 {
     }
   }
 }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body:not(.motion-paused) .folio-section h2 {
+      animation: heading-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+@keyframes heading-reveal {
+  from {
+    opacity: 0.72;
+    transform: translateY(12px);
+  }
+}
 @keyframes footer-reveal {
   from {
     opacity: 0.6;
@@ -792,7 +768,6 @@ h2 {
     transform: none;
   }
 }
-.motion-paused .folio-marquee__track,
 .motion-paused .caret {
   animation-play-state: paused !important;
 }
