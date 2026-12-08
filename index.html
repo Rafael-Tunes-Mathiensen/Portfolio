@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101310" />
-    <title>Rafael Tunes Mathiensen — Desenvolvimento de sistemas</title>
+    <title>Rafael Tunes Mathiensen — Desenvolvedor júnior</title>
     <meta
       name="description"
-      content="Conheça Rafael Tunes Mathiensen, estudante de ADS na Fatec. Explore o BidXchange, projetos de desenvolvimento de sistemas e experiências de formação."
+      content="Rafael Tunes Mathiensen, desenvolvedor júnior com experiência em Delphi, Python e Django. Conheça o BidXchange, a experiência profissional e o currículo."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:title" content="Rafael Tunes Mathiensen — Portfólio" />
+    <meta property="og:title" content="Rafael Tunes Mathiensen — Desenvolvedor júnior" />
     <meta
       property="og:description"
       content="Primeiro, entendo o problema. Depois, escrevo o código. Conheça o BidXchange e outros projetos."
@@ -22,10 +22,10 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Bancada de computador em pixel art ao lado do nome Rafael Tunes Mathiensen." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Rafael Tunes Mathiensen — Portfólio" />
+    <meta name="twitter:title" content="Rafael Tunes Mathiensen — Desenvolvedor júnior" />
     <meta
       name="twitter:description"
-      content="Projetos, estudos e experiências em desenvolvimento de sistemas."
+      content="Experiência, projetos e currículo de um desenvolvedor júnior em Python, Django e Delphi."
     />
     <meta name="twitter:image" content="https://rafael-tunes-mathiensen.github.io/Portfolio/assets/social.png" />
     <link rel="canonical" href="https://rafael-tunes-mathiensen.github.io/Portfolio/" />
@@ -45,7 +45,8 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Rafael Tunes Mathiensen",
-        "jobTitle": "Estudante de Análise e Desenvolvimento de Sistemas",
+        "jobTitle": "Desenvolvedor júnior",
+        "url": "https://rafael-tunes-mathiensen.github.io/Portfolio/",
         "sameAs": [
           "https://github.com/Rafael-Tunes-Mathiensen",
           "https://www.linkedin.com/in/rafael-tunes-mathiensen/"
@@ -72,6 +73,7 @@
           <rect x="8" y="8" width="12" height="13" rx="2" />
           <path d="M16 8V3H3v13h5" />
         </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></symbol>
         <symbol id="i-code" viewBox="0 0 24 24">
           <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-15-2 20" />
         </symbol>
@@ -81,13 +83,14 @@
     <div class="progress" aria-hidden="true"></div>
     <header class="header">
       <div class="wrap header__inner">
-        <a class="brand availability" href="#inicio" aria-label="Rafael Mathiensen, início"><img src="./assets/favicon.svg" width="32" height="32" alt="" />Rafael Mathiensen</a>
+        <a class="brand availability" href="#inicio" aria-label="Rafael Tunes Mathiensen, início"><img src="./assets/favicon.svg" width="32" height="32" alt="" />Rafael Tunes Mathiensen</a>
         <nav class="nav" aria-label="Navegação principal" id="navigation">
           <a href="#sobre">Sobre</a>
-          <a href="#skills">Skills</a>
+          <a href="#experiencia">Experiência</a>
           <a href="#bidxchange">BidXchange</a>
           <a href="#projetos">Projetos</a>
-          <a href="#mentorias">Trajetória</a>
+          <a href="#skills">Tecnologias</a>
+          <a href="#formacao">Formação</a>
           <a href="#contato">Contato</a>
         </nav>
         <div class="header__tools">
@@ -113,16 +116,20 @@
       <section class="hero wrap" id="inicio" aria-labelledby="hero-name">
         <div class="hero__layout">
           <div class="hero__copy">
-            <p class="availability hero__badge"><i aria-hidden="true"></i>disponível para estágio</p>
+            <p class="availability hero__badge"><i aria-hidden="true"></i><span id="availability">disponível para vagas júnior e estágio</span></p>
             <h1 id="hero-name">
               <span>Rafael Tunes</span> <span>Mathiensen<span class="accent">.</span></span>
             </h1>
             <p id="role" class="hero__role">
-              Estudante de Análise e Desenvolvimento de Sistemas na Fatec
+              Desenvolvedor júnior · Análise e Desenvolvimento de Sistemas na Fatec
             </p>
             <p id="tagline" class="hero__tagline">
               Primeiro, entendo o problema. Depois, escrevo o código.
             </p>
+            <div class="hero__actions">
+              <a class="button button--primary magnetic" href="#bidxchange">Ver projetos<svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              <a class="button button--ghost" href="./curriculo/Rafael-Tunes-Mathiensen-Curriculo.pdf" download>Baixar currículo<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg></a>
+            </div>
           </div>
           <figure class="hero-scene">
             <div class="hero-scene__stage">
@@ -148,30 +155,32 @@
           </figure>
         </div>
         <div class="hero__foot">
-          <span class="availability"><i></i> Buscando estágio ou jovem aprendiz</span
+          <span id="location">Araras – SP, Brasil</span
           ><a href="#sobre">Percorrer portfólio <span aria-hidden="true">↓</span></a>
         </div>
       </section>
-      <section id="sobre" class="folio-section">
+      <section id="sobre" class="folio-section about">
         <div class="wrap about-grid">
           <div class="about__portrait"><img src="./assets/fotos/rafael.webp" alt="Retrato de Rafael Tunes Mathiensen" width="420" height="520" loading="lazy"></div>
-          <div>
+          <div class="about__copy">
             <h2>Sobre mim</h2>
-            <div id="about-content">
-              <p class="folio-lead">Gosto de entender o problema antes de programar. Quando estudo uma tecnologia, testo soluções diferentes, anoto o que aprendi e comparo minhas escolhas com as de quem estuda comigo.</p>
-              <p>Procuro uma vaga de estágio ou de jovem aprendiz em desenvolvimento de sistemas. Quero aplicar o que estudo na Fatec e aprender com uma equipe.</p>
-              <div class="education"><span class="folio-rail" aria-hidden="true"></span><h3>Análise e Desenvolvimento de Sistemas</h3><span>Fatec</span><p>Graduação tecnológica na rede pública de ensino superior de São Paulo, com formação técnica e prática.</p></div>
-            </div>
+            <p class="folio-lead">Sou desenvolvedor júnior e estudo Análise e Desenvolvimento de Sistemas na Fatec. Passei um ano estagiando com sistemas desktop em Delphi e, no TCC, desenvolvi o front-end, boa parte do back-end e o banco de dados de uma plataforma web em Django.</p>
+            <p>Procuro uma vaga de desenvolvedor júnior ou de estágio em desenvolvimento de software, onde eu possa aplicar o que já construí e aprender com uma equipe.</p>
+            <dl class="about__facts">
+              <div><dt>Local</dt><dd>Araras – SP</dd></div>
+              <div><dt>Formação</dt><dd>ADS · Fatec</dd></div>
+              <div><dt>Experiência</dt><dd>1 ano de estágio em Delphi</dd></div>
+              <div><dt>Foco</dt><dd>Python, Django e SQL</dd></div>
+            </dl>
           </div>
         </div>
       </section>
       <div id="sections"></div>
       <noscript
         ><p class="wrap">
-          Ative o JavaScript para explorar os projetos e certificados. Você também pode consultar a
-          <a href="https://github.com/Rafael-Tunes-Mathiensen/BidXchange-Documentacao"
-            >documentação do BidXchange</a
-          >.
+          Ative o JavaScript para explorar a experiência, os projetos e os certificados. Você também pode
+          abrir o <a href="./curriculo/">currículo</a> ou o
+          <a href="https://github.com/Rafael-Tunes-Mathiensen/BidXchange">código do BidXchange</a>.
         </p></noscript
       >
       <section id="contato" class="contact wrap" aria-labelledby="contact-title">

@@ -3,9 +3,11 @@ const account = 'Rafael-Tunes-Mathiensen';
 const github = 'https://github.com/' + account;
 export const profile = {
   name: 'Rafael Tunes Mathiensen',
-  role: 'Estudante de Análise e Desenvolvimento de Sistemas na Fatec',
+  availability: 'disponível para vagas júnior e estágio',
+  role: 'Desenvolvedor júnior · Análise e Desenvolvimento de Sistemas na Fatec',
   tagline: 'Primeiro, entendo o problema. Depois, escrevo o código.',
-  specialties: ['Desenvolvimento de sistemas', 'Modelagem de dados', 'Python e Django'],
+  location: 'Araras – SP, Brasil',
+  specialties: ['Desenvolvimento de sistemas', 'Python e Django', 'Delphi', 'Modelagem de dados'],
   whatsappMessage: 'Olá, Rafael! Vi seu portfólio e gostaria de conversar sobre uma oportunidade.',
   email: 'rafaelmathiensen@gmail.com',
   emailInstitutional: 'rafael.mathiensen@aluno.cps.sp.gov.br',
@@ -19,44 +21,88 @@ export const profile = {
     { key: 'github', name: 'GitHub', action: 'Explorar repositórios', icon: 'assets/tecnologias/github.svg' },
     { key: 'instagram', name: 'Instagram', action: 'Abrir perfil', icon: 'assets/redes/instagram.svg' },
   ],
+  cv: {
+    pdf: 'curriculo/Rafael-Tunes-Mathiensen-Curriculo.pdf',
+    page: 'curriculo/',
+  },
   photo: 'assets/fotos/rafael.webp',
-  bio: 'Gosto de entender o problema antes de programar. Quando estudo uma tecnologia, testo soluções diferentes, anoto o que aprendi e comparo minhas escolhas com as de quem estuda comigo.',
+  bio: 'Sou desenvolvedor júnior e estudo Análise e Desenvolvimento de Sistemas na Fatec. Passei um ano estagiando com sistemas desktop em Delphi e, no TCC, desenvolvi o front-end, boa parte do back-end e o banco de dados de uma plataforma web em Django.',
+  approach: 'Gosto de entender o problema antes de programar. Quando estudo uma tecnologia, testo soluções diferentes, anoto o que aprendi e comparo minhas escolhas com as de quem estuda comigo.',
   objective:
-    'Procuro uma vaga de estágio ou de jovem aprendiz em desenvolvimento de sistemas. Quero aplicar o que estudo na Fatec e aprender com uma equipe.',
+    'Procuro uma vaga de desenvolvedor júnior ou de estágio em desenvolvimento de software, onde eu possa aplicar o que já construí e aprender com uma equipe.',
+  facts: [
+    ['Local', 'Araras – SP'],
+    ['Formação', 'ADS · Fatec'],
+    ['Experiência', '1 ano de estágio em Delphi'],
+    ['Foco', 'Python, Django e SQL'],
+  ],
   school: 'Fatec',
   degree: 'Análise e Desenvolvimento de Sistemas',
   schoolDescription:
     'Graduação tecnológica na rede pública de ensino superior de São Paulo, com formação técnica e prática.',
-  semester: '', // TODO: confirmar semestre atual.
+  semester: '', // TODO: confirmar semestre atual e previsão de conclusão.
 };
 
+// TODO: informar mês e ano de início e de término do estágio na Soma Soluções.
+export const experience = [
+  {
+    role: 'Estágio em desenvolvimento de software',
+    org: 'Soma Soluções',
+    period: '1 ano',
+    summary: 'Desenvolvimento e manutenção de sistemas desktop em Delphi.',
+    points: [
+      'Implementação de novas funcionalidades e alterações nos sistemas.',
+      'Correção de erros e manutenção de código existente, conforme as demandas da equipe.',
+    ],
+    stack: ['Delphi', 'Aplicações desktop'],
+  },
+  {
+    role: 'Desenvolvimento full stack',
+    org: 'TCC BidXchange',
+    period: 'Projeto acadêmico',
+    summary: 'Plataforma web de leilão reverso em Python e Django, desenvolvida em dupla.',
+    points: [
+      'Todo o front-end, com templates Django, Sass, Bootstrap e JavaScript.',
+      'Boa parte do back-end em Django.',
+      'Modelagem do banco de dados em PostgreSQL.',
+    ],
+    stack: ['Python', 'Django', 'PostgreSQL'],
+    link: ['Ver estudo de caso', '#bidxchange'],
+  },
+  {
+    role: 'Recreador de festas',
+    org: 'Autônomo',
+    period: '1 ano',
+    summary: 'Atendimento ao público, organização de atividades e trabalho em equipe.',
+  },
+];
+
 export const skills = {
-  declared: [
-    'Java',
-    'C++',
-    'Delphi',
-    'Python',
-    'HTML5',
-    'MySQL',
-    'Modelagem de dados',
-    'Administração de bancos de dados',
-    'GitHub',
-    'Photoshop',
+  groups: [
+    ['Linguagens', ['Python', 'Delphi', 'Java', 'C++', 'JavaScript', 'SQL']],
+    ['Web', ['Django', 'HTML5', 'CSS3', 'Sass', 'Bootstrap', 'Django Channels']],
+    ['Dados', ['PostgreSQL', 'MySQL', 'Redis', 'Modelagem de dados', 'Administração de bancos de dados']],
+    ['Ferramentas', ['Git', 'GitHub', 'Vercel']],
   ],
-  applied: ['Django', 'PostgreSQL', 'Bootstrap', 'Sass', 'JavaScript', 'Django Channels', 'Redis'],
+  // Onde cada tecnologia já foi usada na prática.
+  usage: {
+    soma: { label: 'Usado no estágio', items: ['Delphi'] },
+    tcc: {
+      label: 'Usado no BidXchange',
+      items: ['Python', 'JavaScript', 'Django', 'HTML5', 'CSS3', 'Sass', 'Bootstrap', 'Django Channels',
+        'PostgreSQL', 'Redis', 'Modelagem de dados', 'Git', 'GitHub', 'Vercel'],
+    },
+  },
   // As chaves correspondem aos nomes acima. Itens sem marca própria aparecem como texto.
   logos: {
-    Java: 'java', 'C++': 'cplusplus', Delphi: 'delphi', Python: 'python',
-    HTML5: 'html5', MySQL: 'mysql', GitHub: 'github', Photoshop: 'photoshop',
-    Django: 'django', PostgreSQL: 'postgresql', Bootstrap: 'bootstrap',
-    Sass: 'sass', JavaScript: 'javascript', Redis: 'redis',
+    Java: 'java', 'C++': 'cplusplus', Delphi: 'delphi', Python: 'python', JavaScript: 'javascript',
+    HTML5: 'html5', CSS3: 'css3', Sass: 'sass', Bootstrap: 'bootstrap', Django: 'django',
+    PostgreSQL: 'postgresql', MySQL: 'mysql', Redis: 'redis', Git: 'git', GitHub: 'github', Vercel: 'vercel',
   },
-  // TODO: acrescentar níveis de proficiência quando Rafael os informar.
 };
 
 export const tcc = {
   name: 'BidXchange',
-  subtitle: 'Plataforma de Leilão Reverso para Instituições de Ensino',
   pitch: 'Leilão reverso para escolas',
   live: 'https://bidxchange.vercel.app/',
   preview: {
@@ -67,17 +113,14 @@ export const tcc = {
     mobileAlt: 'A mesma página do BidXchange na tela de um celular.',
   },
   overview: 'A escola publica o que precisa comprar. Os fornecedores enviam propostas e a equipe compara preços, prazos e condições antes de negociar.',
-  summary:
-    'Compras que passam por e-mails, ligações e planilhas dificultam comparar ofertas. No BidXchange, a instituição reúne preço, prazo e condições em um só lugar, registra a escolha da equipe e conversa com o fornecedor selecionado.',
   authors: 'Rafael Tunes Mathiensen e Matheus Henrique Vitalino',
+  role: [
+    'Todo o front-end: templates Django, Sass, Bootstrap e JavaScript.',
+    'Boa parte do back-end em Django.',
+    'Modelagem do banco de dados em PostgreSQL.',
+  ],
   architecture:
-    'O Django entrega as páginas no servidor. O app accounts cuida do cadastro e da autenticação. O app bidxchange concentra cotações, propostas, conversas, notificações e auditoria.',
-  release: '2.0.0',
-  status: 'Oficial',
-  license: 'MIT',
-  history: 'As versões 1.x preservam o histórico de desenvolvimento.',
-  featureCount: null, // TODO: confirmar a contagem de funcionalidades antes de publicar um total.
-  // TODO: descrever as contribuições individuais depois de confirmadas pelos autores.
+    'O Django entrega as páginas no servidor. O app accounts cuida do cadastro e da autenticação. O app bidxchange concentra cotações, propostas, conversas, notificações e auditoria. Django Channels e Redis levam o chat e as notificações em tempo real.',
   code: github + '/BidXchange',
   docs: github + '/BidXchange-Documentacao',
   steps: [
@@ -122,35 +165,15 @@ export const tcc = {
   },
   tech: [
     'Python 3.12–3.14',
-    'Django 6.1.1',
-    'PostgreSQL 18 (local e CI)',
+    'Django 6.1',
+    'PostgreSQL 18',
+    'Django Channels',
+    'Redis',
     'HTML',
     'Sass',
-    'Bootstrap 5.3.8',
+    'Bootstrap 5.3',
     'JavaScript',
-    'Django Channels',
-    'Redis (produção)',
     'Vercel',
-  ],
-  folders: [
-    ['Análise', 'Analise'],
-    ['Banco', 'Banco'],
-    ['Casos de Teste', 'CasosDeTeste'],
-    ['Casos de Uso', 'CasosDeUso'],
-    ['Monografia', 'Monografia'],
-    ['Planejamento', 'Planejamento'],
-    ['Requisitos', 'Requisitos'],
-    ['Viabilidades', 'Viabilidades'],
-  ],
-  technical: [
-    ['Produto', 'PRODUCT.md'],
-    ['Design', 'DESIGN.md'],
-    ['Arquitetura', 'docs/ARCHITECTURE.md'],
-    ['Banco de dados', 'docs/DATABASE.md'],
-    ['Desenvolvimento', 'docs/DEVELOPMENT.md'],
-    ['Assistente de cotações (Quote Wizard)', 'docs/QUOTE_WIZARD.md'],
-    ['Implantação na Vercel', 'docs/VERCEL_DEPLOY.md'],
-    ['Histórico de versões', 'CHANGELOG.md'],
   ],
 };
 
@@ -179,14 +202,12 @@ export const projects = [
 export const githubAccount = account;
 
 // A participação pessoal em cada encontro da programação ainda precisa ser confirmada.
-// count indica se o registro pode entrar nos indicadores, evitando dupla contagem.
 export const events = [
   {
     category: 'Mentoria',
     org: 'Dev&Co',
     title: 'Da software house ao primeiro layout',
     date: 'Ciclo de 10 encontros',
-    count: true,
     body: 'Alunos de DS e Administração simularam empresas, dividiram funções e prepararam entrevistas, requisitos e relatórios. O ciclo incluiu Git Flow (20/05/2025), uma dinâmica ágil e um desafio no Figma.',
   },
   {
@@ -194,15 +215,13 @@ export const events = [
     org: 'TEBE',
     title: 'Sensores, dados e manutenção preditiva',
     date: 'Ciclo de 3 encontros',
-    count: true,
-    body: 'Um sensor no ar-condicionado mostrou como os dados chegam à plataforma da TEBE. A empresa apresentou suas APIs e propôs um projeto em dupla com Node.js.',
+    body: 'Um sensor no ar-condicionado mostrou como os dados chegam à plataforma da TEBE. A empresa apresentou suas APIs e propôs um projeto em dupla.',
   },
   {
     category: 'Palestra',
     org: '',
     title: 'O mercado para quem está começando',
     date: '21/05',
-    count: true,
     body: 'A palestra discutiu como as mudanças no mercado afetam quem procura o primeiro emprego e por que saber se comunicar, colaborar e se adaptar faz diferença.',
   },
   {
@@ -210,7 +229,6 @@ export const events = [
     org: '',
     title: 'Metodologias ágeis na prática',
     date: '28/05',
-    count: false,
     body: 'O grupo praticou como explicar requisitos e dividir tarefas dentro do tempo disponível.',
   },
   {
@@ -218,7 +236,6 @@ export const events = [
     org: 'IBM · Fundação Iochpe',
     title: 'Por dentro das profissões de tecnologia',
     date: '',
-    count: true,
     body: 'Com o apoio da Fundação Iochpe, a turma visitou a IBM para conhecer o espaço, as operações e quem trabalha lá.',
   },
   {
@@ -226,7 +243,6 @@ export const events = [
     org: 'Fundação Iochpe · Formare',
     title: 'Habilidades emocionais',
     date: '04/09',
-    count: false,
     body: 'A atividade em trio propunha mediar conflitos e retomar a conversa depois de uma interrupção.',
   },
 ];
@@ -249,7 +265,6 @@ export const certificates = [
     id: 'cisco',
     title: 'Networking Basics',
     issuer: 'Cisco Networking Academy',
-    category: 'Redes',
     date: '2026-11-17',
     hours: null,
     pdf: true,
@@ -259,7 +274,6 @@ export const certificates = [
     id: 'python',
     title: 'Jornada Python',
     issuer: 'Hashtag Treinamentos',
-    category: 'Python',
     date: '2026-03-05',
     hours: 8,
   },
@@ -267,7 +281,6 @@ export const certificates = [
     id: 'poo',
     title: 'Fundamentos de Orientação a Objetos',
     issuer: 'PUCRS · TIC em Trilhas',
-    category: 'Programação/POO',
     date: '2025-11-23',
     hours: 24,
     city: 'Porto Alegre',
@@ -276,7 +289,6 @@ export const certificates = [
     id: 'react',
     title: 'Introdução a React.js',
     issuer: 'Venturus · TIC em Trilhas',
-    category: 'Frontend',
     date: '2025-04-09',
     hours: 30,
     city: 'Campinas',
@@ -322,7 +334,7 @@ export const comandos = {
       'Nasci em Araras, porém vivi até os 8 anos na chácara da minha família, em Cascalho.',
       'Tenho uma irmã quatro anos mais velha e dois cachorros, Cacau e Tigrão.',
       'Sou curioso e gosto de aprender coisas novas.',
-      profile.bio,
+      profile.approach,
     ],
   },
   objetivo: { description: 'Que oportunidade estou buscando.', lines: [profile.objective] },
@@ -333,26 +345,29 @@ export const comandos = {
       // TODO: preencher a etapa de ingresso mencionada como "no primeiro".
       profile.degree + ' na ' + profile.school + '.',
       profile.schoolDescription,
-      'Semestre atual a confirmar.', // TODO: preencher quando confirmado.
     ],
   },
   experiencias: {
     description: 'Trabalhos, projetos e vivências.',
     lines: [
-      '• Recreador de festas freelancer por um ano.',
       '• Estágio de um ano na Soma Soluções, com desenvolvimento em Delphi.',
-      ['• TCC BidXchange', '#bidxchange'],
+      ['• TCC BidXchange: front-end, back-end e banco de dados', '#bidxchange'],
+      '• Recreador de festas freelancer por um ano.',
       ['• Mentorias, palestras e visitas técnicas', '#mentorias'],
     ],
   },
   skills: {
     description: 'Tecnologias e ferramentas que uso.',
     lines: [
-      'Back-end · Python, Django.',
-      'Frontend · HTML5, JavaScript, Bootstrap.',
-      'Dados · MySQL, PostgreSQL, modelagem e administração de bancos',
-      'Também uso · Delphi, Java, C++, Git/GitHub e Photoshop',
+      'Linguagens · Python, Delphi, Java, C++, JavaScript e SQL.',
+      'Web · Django, Django Channels, HTML5, CSS3, Sass e Bootstrap.',
+      'Dados · PostgreSQL, MySQL, Redis, modelagem e administração de bancos.',
+      'Ferramentas · Git, GitHub e Vercel.',
     ],
+  },
+  curriculo: {
+    description: 'Abre o currículo em PDF.',
+    lines: [['Baixar currículo (PDF)', profile.cv.pdf]],
   },
   hobbies: { description: 'O que faço fora do código.', lines: [hobbies.map(([name]) => name).join(', ') + '.'] },
   clear: { description: 'Limpa a tela.' },
@@ -361,3 +376,70 @@ export const comandos = {
     lines: ['Permissão concedida. A próxima etapa é marcar uma conversa.', ...contactLines],
   },
 };
+
+// Textos de interface usados pelas seções dinâmicas. {n} e {total} são preenchidos no momento do uso.
+export const ui = {
+  locale: 'pt-BR',
+  about: {
+    title: 'Sobre mim',
+    portraitAlt: 'Retrato de Rafael Tunes Mathiensen',
+    hobbies: 'Fora do código',
+    terminalTitle: 'Prefere explorar pelo terminal?',
+    terminalHint: 'Digite help ou escolha um dos comandos abaixo.',
+  },
+  experience: { title: 'Experiência' },
+  case: {
+    seal: 'TCC',
+    by: 'Por',
+    live: 'Acessar plataforma',
+    code: 'Ver código',
+    docs: 'Ver documentação',
+    visit: 'Visitar a página inicial do BidXchange',
+    roleTitle: 'Minha participação',
+    architectureTitle: 'Arquitetura',
+    stackTitle: 'Stack',
+    flowTitle: 'Da cotação à negociação',
+    stepsLabel: 'Etapas da cotação',
+    previousStep: 'Etapa anterior',
+    nextStep: 'Próxima etapa',
+    audienceTitle: 'Funcionalidades por perfil',
+    audienceLabel: 'Perfil de usuário',
+  },
+  projects: { title: 'Outros projetos', link: 'Ver projeto no GitHub' },
+  skills: { title: 'Tecnologias' },
+  education: {
+    locale: 'pt-BR',
+    title: 'Formação',
+    status: 'Em andamento',
+    certificates: 'Certificados',
+    openCert: 'Ver certificado',
+    closeCert: 'Fechar certificado',
+    originalPdf: 'Abrir PDF original',
+    verify: 'Verificar autenticidade',
+    unavailable: 'Prévia indisponível',
+    certAlt: 'Certificado de {title} emitido por {issuer}',
+    activities: 'Mentorias, palestras e visitas',
+    album: 'Álbum de encontros',
+    carousel: 'carrossel',
+    choosePhoto: 'Escolher foto',
+    photoLabel: 'Foto {n}.',
+    stageLabel: 'Fotos dos encontros. Use as setas para navegar.',
+    previousPhoto: 'Foto anterior',
+    nextPhoto: 'Próxima foto',
+    pause: 'Pausar troca automática',
+    resume: 'Retomar troca automática',
+    photoOf: 'Foto {n} de {total}',
+    reportsLabel: 'Relatos das atividades',
+    reportOf: 'Relato {n} de {total}',
+    progress: 'Posição na lista de relatos',
+    previousReport: 'Relato anterior',
+    nextReport: 'Próximo relato',
+  },
+};
+
+export function getContent() {
+  return {
+    profile, experience, skills, tcc, projects, events, gallery, certificates, hobbies, comandos, ui,
+    githubAccount: account,
+  };
+}

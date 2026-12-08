@@ -1,5 +1,5 @@
 import { setupHero } from './hero.js';
-import { profile } from './data.js';
+import { getContent } from './data.js';
 import { renderSections } from './sections.js';
 import { mountAboutTerminal } from './AboutTerminal.js';
 
@@ -8,12 +8,14 @@ const $$ = (selector) => [...document.querySelectorAll(selector)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const precise = matchMedia('(hover: hover) and (pointer: fine)');
 const icon = (name) => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
-renderSections();
+const content = getContent();
+const { profile } = content;
+renderSections(content);
 setupHero(profile, reduced);
 try {
-  mountAboutTerminal($('#about-content'), reduced);
+  mountAboutTerminal($('#about-terminal'), content.comandos, reduced);
 } catch {
-  // O HTML da seção continua disponível se o terminal não inicializar.
+  // O restante da seção continua disponível se o terminal não inicializar.
 }
 
 function contactLink(label, href, className = '') {
@@ -65,6 +67,9 @@ for (const { key, name, action, icon: logoPath } of profile.socialActions) {
   a.append(logo, name);
   networks.append(a);
 }
+const resume = contactLink('', profile.cv.pdf, 'contact__resume');
+resume.setAttribute('download', '');
+resume.innerHTML = icon('download') + 'Baixar currículo (PDF)';
 contacts.append(
   emailRow,
   feedback,
@@ -74,6 +79,7 @@ contacts.append(
     'contact__institution',
   ),
   networks,
+  resume,
 );
 
 function setTheme(light) {
@@ -120,12 +126,13 @@ const palette = $('#palette');
 const destinations = [
   ['inicio', 'Início'],
   ['sobre', 'Sobre'],
-  ['skills', 'Skills'],
+  ['experiencia', 'Experiência'],
   ['bidxchange', 'TCC BidXchange'],
   ['projetos', 'Projetos'],
-  ['mentorias', 'Mentorias, palestras e visitas'],
+  ['skills', 'Tecnologias'],
+  ['formacao', 'Formação'],
   ['certificados', 'Certificados'],
-  ['hobbies', 'Hobbies'],
+  ['mentorias', 'Mentorias, palestras e visitas'],
   ['contato', 'Contato'],
 ];
 const normalize = (s) =>
@@ -197,7 +204,7 @@ function scrollState() {
   const max = document.documentElement.scrollHeight - innerHeight;
   progress.style.transform = 'scaleX(' + Math.min(1, Math.max(0, scrollY / (max || 1))) + ')';
   const current = sections.filter((s) => s.getBoundingClientRect().top <= innerHeight * 0.38).at(-1)?.id;
-  const group = { certificados: 'mentorias', hobbies: 'mentorias' };
+  const group = { certificados: 'formacao', mentorias: 'formacao' };
   navLinks.forEach((a) => {
     if (a.hash === '#' + (group[current] || current)) a.setAttribute('aria-current', 'location');
     else a.removeAttribute('aria-current');
