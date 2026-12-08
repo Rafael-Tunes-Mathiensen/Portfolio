@@ -13,7 +13,7 @@ caso do BidXchange (TCC em Python e Django), outros projetos, tecnologias, forma
 
 - Página estática em HTML5, CSS3 e JavaScript com ES Modules, sem etapa de compilação.
 - Bancada 3D interativa no início, feita com Three.js r170 (`js/vendor/three/`).
-- Troca completa de idioma (PT/EN) com transição em pixels. O idioma fica salvo e pode ser compartilhado com `?lang=en`.
+- Troca completa de idioma (PT/EN) com transição suave e títulos que se decodificam. O idioma fica salvo e pode ser compartilhado com `?lang=en`.
 - Currículo em HTML e PDF nas duas línguas, em `curriculo/`.
 - Tema claro e escuro, navegação por teclado, busca rápida com Ctrl+K e respeito a `prefers-reduced-motion`.
 

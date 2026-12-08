@@ -51,77 +51,6 @@ function scrollAnchor() {
   };
 }
 
-function wait(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-// Cobre a tela com pixels, troca o conteúdo e revela a página de novo.
-function pixelCover(caption) {
-  const canvas = document.createElement('canvas');
-  canvas.className = 'lang-transition';
-  canvas.setAttribute('aria-hidden', 'true');
-  document.body.append(canvas);
-  const ctx = canvas.getContext('2d');
-  const ratio = Math.min(devicePixelRatio || 1, 2);
-  const width = innerWidth;
-  const height = innerHeight;
-  canvas.width = width * ratio;
-  canvas.height = height * ratio;
-  ctx.scale(ratio, ratio);
-  const styles = getComputedStyle(document.documentElement);
-  const color = (name) => styles.getPropertyValue(name).trim();
-  const palette = { bg: color('--bg'), panel: color('--panel'), accent: color('--accent'), violet: color('--violet') };
-  const size = Math.max(28, Math.round(Math.min(width, height) / 14));
-  const cells = [];
-  for (let y = 0; y < height; y += size) {
-    for (let x = 0; x < width; x += size) {
-      // A onda começa no botão de idioma, no canto superior direito.
-      const distance = Math.hypot(width - x, y) / Math.hypot(width, height);
-      const roll = Math.random();
-      cells.push({
-        x, y,
-        start: distance * 0.65 + Math.random() * 0.35,
-        fill: roll > 0.93 ? palette.accent : roll > 0.86 ? palette.violet : roll > 0.5 ? palette.panel : palette.bg,
-      });
-    }
-  }
-  function draw(progress, revealing) {
-    ctx.clearRect(0, 0, width, height);
-    for (const cell of cells) {
-      const local = Math.min(1, Math.max(0, (progress - cell.start * 0.6) / 0.4));
-      const amount = revealing ? 1 - local : local;
-      if (amount <= 0) continue;
-      const inset = (1 - amount) * size * 0.5;
-      ctx.fillStyle = revealing && amount > 0.6 ? palette.bg : cell.fill;
-      ctx.fillRect(cell.x + inset, cell.y + inset, size - inset * 2 + 0.5, size - inset * 2 + 0.5);
-    }
-    if (!revealing && progress > 0.75) {
-      ctx.globalAlpha = Math.min(1, (progress - 0.75) * 4);
-      ctx.fillStyle = palette.accent;
-      ctx.font = '500 15px "JetBrains Mono", Consolas, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(caption, width / 2, height / 2);
-      ctx.globalAlpha = 1;
-    }
-  }
-  function run(duration, revealing) {
-    return new Promise((resolve) => {
-      const begin = performance.now();
-      function frame(now) {
-        const progress = Math.min(1, (now - begin) / duration);
-        draw(progress, revealing);
-        if (progress < 1) requestAnimationFrame(frame);
-        else resolve();
-      }
-      requestAnimationFrame(frame);
-    });
-  }
-  return {
-    cover: () => run(420, false),
-    reveal: () => run(460, true).then(() => canvas.remove()),
-  };
-}
-
 // Embaralha e decodifica os títulos visíveis, como em um terminal.
 let decodeRun = 0;
 function decodeVisibleText() {
@@ -151,26 +80,45 @@ function decodeVisibleText() {
 }
 
 let switching = false;
-// Troca o idioma com a transição. Com movimento reduzido, a troca é imediata.
-export async function switchLanguage(apply, { reduced, caption }) {
+// Troca o idioma: a página antiga sobe e desfoca, a nova entra nítida e os títulos se decodificam.
+// Usa a View Transitions API quando existe; senão, a mesma ideia com animações nos blocos principais.
+// Com movimento reduzido, a troca é imediata.
+export async function switchLanguage(apply, { reduced }) {
   if (switching) return;
   switching = true;
   decodeRun++;
-  try {
+  const root = document.documentElement;
+  const update = () => {
     const restore = scrollAnchor();
-    if (reduced) {
-      apply();
-      restore();
-      return;
-    }
-    const transition = pixelCover(caption);
-    await transition.cover();
     apply();
     restore();
-    await wait(90);
-    await transition.reveal();
+  };
+  try {
+    if (reduced) {
+      update();
+      return;
+    }
+    if (document.startViewTransition) {
+      root.classList.add('is-switching-language');
+      const transition = document.startViewTransition(update);
+      transition.updateCallbackDone.then(decodeVisibleText, () => {});
+      await transition.finished.catch(() => {});
+      return;
+    }
+    const blocks = [document.querySelector('main'), document.querySelector('.footer')].filter(Boolean);
+    await Promise.all(blocks.map((block) => block.animate(
+      [{ opacity: 1, filter: 'blur(0)', transform: 'none' }, { opacity: 0, filter: 'blur(6px)', transform: 'translateY(-10px)' }],
+      { duration: 220, easing: 'ease-in', fill: 'forwards' },
+    ).finished));
+    update();
     decodeVisibleText();
+    await Promise.all(blocks.map((block) => block.animate(
+      [{ opacity: 0, filter: 'blur(6px)', transform: 'translateY(14px)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }],
+      { duration: 420, easing: 'cubic-bezier(.2, .8, .2, 1)' },
+    ).finished));
+    blocks.forEach((block) => block.getAnimations().forEach((animation) => animation.cancel()));
   } finally {
+    root.classList.remove('is-switching-language');
     switching = false;
   }
 }

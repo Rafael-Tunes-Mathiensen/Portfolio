@@ -597,7 +597,6 @@ const ui = {
     menuClose: L('Fechar menu', 'Close menu'),
     language: L('Switch to English', 'Mudar para português'),
     languageDone: L('Idioma alterado para português.', 'Language changed to English.'),
-    switching: L('❯ idioma --definir pt', '❯ lang --set en'),
   },
   destinations: [
     ['inicio', L('Início', 'Home')],

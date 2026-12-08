@@ -153,12 +153,11 @@ $('#theme').onclick = () => {
 
 $('#language').onclick = () => {
   const next = content.lang === 'pt' ? 'en' : 'pt';
-  const caption = content.ui.header.switching;
   switchLanguage(() => {
     applyLanguage(next);
     rememberLanguage(next, languages[0]);
     $('#language-status').textContent = content.ui.header.languageDone;
-  }, { reduced: reduced.matches, caption });
+  }, { reduced: reduced.matches });
 };
 
 menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true');
