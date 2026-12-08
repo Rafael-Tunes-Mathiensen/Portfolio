@@ -29,6 +29,8 @@
     />
     <meta name="twitter:image" content="https://rafael-tunes-mathiensen.github.io/Portfolio/assets/social.png" />
     <link rel="canonical" href="https://rafael-tunes-mathiensen.github.io/Portfolio/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://rafael-tunes-mathiensen.github.io/Portfolio/" />
+    <link rel="alternate" hreflang="en" href="https://rafael-tunes-mathiensen.github.io/Portfolio/?lang=en" />
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,7 +57,7 @@
     </script>
   </head>
   <body>
-    <a class="skip" href="#principal">Pular para o conteúdo</a>
+    <a class="skip" href="#principal" data-i18n="skip">Pular para o conteúdo</a>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></symbol>
@@ -81,21 +83,25 @@
     </svg>
 
     <div class="progress" aria-hidden="true"></div>
+    <p class="sr-only" id="language-status" role="status"></p>
     <header class="header">
       <div class="wrap header__inner">
-        <a class="brand availability" href="#inicio" aria-label="Rafael Tunes Mathiensen, início"><img src="./assets/favicon.svg" width="32" height="32" alt="" />Rafael Tunes Mathiensen</a>
-        <nav class="nav" aria-label="Navegação principal" id="navigation">
-          <a href="#sobre">Sobre</a>
-          <a href="#experiencia">Experiência</a>
-          <a href="#bidxchange">BidXchange</a>
-          <a href="#projetos">Projetos</a>
-          <a href="#skills">Tecnologias</a>
-          <a href="#formacao">Formação</a>
-          <a href="#contato">Contato</a>
+        <a class="brand availability" href="#inicio" aria-label="Rafael Tunes Mathiensen, início" data-i18n-label="home"><img src="./assets/favicon.svg" width="32" height="32" alt="" /><span class="brand__name">Rafael Tunes Mathiensen</span></a>
+        <nav class="nav" aria-label="Navegação principal" data-i18n-label="mainNav" id="navigation">
+          <a href="#sobre" data-i18n="nav.sobre">Sobre</a>
+          <a href="#experiencia" data-i18n="nav.experiencia">Experiência</a>
+          <a href="#bidxchange" data-i18n="nav.bidxchange">BidXchange</a>
+          <a href="#projetos" data-i18n="nav.projetos">Projetos</a>
+          <a href="#skills" data-i18n="nav.skills">Tecnologias</a>
+          <a href="#formacao" data-i18n="nav.formacao">Formação</a>
+          <a href="#contato" data-i18n="nav.contato">Contato</a>
         </nav>
         <div class="header__tools">
-          <button class="command" id="command" aria-label="Abrir navegação rápida (Control K)">
+          <button class="command" id="command" aria-label="Abrir navegação rápida (Control K)" data-i18n-label="command">
             <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+          </button>
+          <button class="tool language-toggle" id="language" type="button" aria-label="Switch to English" data-lang="pt">
+            <span lang="pt-BR">PT</span><span lang="en">EN</span>
           </button>
           <button class="tool" id="theme" aria-label="Ativar tema claro" aria-pressed="false">
             <svg class="icon"><use href="#i-sun" /></svg>
@@ -127,8 +133,8 @@
               Primeiro, entendo o problema. Depois, escrevo o código.
             </p>
             <div class="hero__actions">
-              <a class="button button--primary magnetic" href="#bidxchange">Ver projetos<svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
-              <a class="button button--ghost" href="./curriculo/Rafael-Tunes-Mathiensen-Curriculo.pdf" download>Baixar currículo<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg></a>
+              <a class="button button--primary magnetic" href="#bidxchange"><span data-i18n="ctaProjects">Ver projetos</span><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+              <a class="button button--ghost" id="cta-resume" href="./curriculo/Rafael-Tunes-Mathiensen-Curriculo.pdf" download><span data-i18n="ctaResume">Baixar currículo</span><svg class="icon" aria-hidden="true"><use href="#i-download" /></svg></a>
             </div>
           </div>
           <figure class="hero-scene">
@@ -139,13 +145,13 @@
                 <span data-scene-status>Cena 3D indisponível.</span>
               </div>
             </div>
-            <nav aria-label="Atalhos da bancada" class="hero-scene__links sr-only">
+            <nav aria-label="Atalhos da bancada" data-i18n-label="sceneLinks" class="hero-scene__links sr-only">
               <ul>
-                <li><a href="#projetos">Projetos</a></li>
-                <li><a href="#bidxchange">BidXchange</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#sobre">Sobre</a></li>
-                <li><a href="#contato">Contato</a></li>
+                <li><a href="#projetos" data-i18n="nav.projetos">Projetos</a></li>
+                <li><a href="#bidxchange" data-i18n="nav.bidxchange">BidXchange</a></li>
+                <li><a href="#skills" data-i18n="nav.skills">Tecnologias</a></li>
+                <li><a href="#sobre" data-i18n="nav.sobre">Sobre</a></li>
+                <li><a href="#contato" data-i18n="nav.contato">Contato</a></li>
               </ul>
             </nav>
             <figcaption>
@@ -156,7 +162,7 @@
         </div>
         <div class="hero__foot">
           <span id="location">Araras – SP, Brasil</span
-          ><a href="#sobre">Percorrer portfólio <span aria-hidden="true">↓</span></a>
+          ><a href="#sobre"><span data-i18n="explore">Percorrer portfólio</span> <span aria-hidden="true">↓</span></a>
         </div>
       </section>
       <section id="sobre" class="folio-section about">
@@ -184,26 +190,26 @@
         </p></noscript
       >
       <section id="contato" class="contact wrap" aria-labelledby="contact-title">
-        <span class="contact__eyebrow">› vamos conversar</span>
-        <h2 id="contact-title">Entre em contato<em>!</em></h2>
-        <p class="contact__intro">Projetos, vagas ou só um oi. Respondo o mais rápido que puder.</p>
+        <span class="contact__eyebrow" data-i18n="contactEyebrow">› vamos conversar</span>
+        <h2 id="contact-title"><span data-i18n="contactTitle">Entre em contato</span><em>!</em></h2>
+        <p class="contact__intro" data-i18n="contactIntro">Projetos, vagas ou só um oi. Respondo o mais rápido que puder.</p>
         <div id="contact-links"></div>
       </section>
     </main>
     <footer class="footer">
       <div class="wrap">
-        <a class="brand" href="#inicio" aria-label="Rafael Tunes Mathiensen, início"><img src="./assets/favicon.svg" width="32" height="32" alt="" /></a
-        ><span>Rafael Tunes Mathiensen · 2026</span><a href="#inicio">Voltar ao topo ↑</a>
+        <a class="brand" href="#inicio" aria-label="Rafael Tunes Mathiensen, início" data-i18n-label="home"><img src="./assets/favicon.svg" width="32" height="32" alt="" /></a
+        ><span>Rafael Tunes Mathiensen · 2026</span><a href="#inicio" data-i18n="backToTop">Voltar ao topo ↑</a>
       </div>
     </footer>
     <dialog id="palette" class="palette" aria-labelledby="palette-title">
       <div class="palette__head">
-        <h2 id="palette-title">Navegar pelo portfólio</h2>
-        <button class="tool" aria-label="Fechar navegação">×</button>
+        <h2 id="palette-title" data-i18n="paletteTitle">Navegar pelo portfólio</h2>
+        <button class="tool" aria-label="Fechar navegação" data-i18n-label="paletteClose">×</button>
       </div>
-      <label for="search">Buscar seção</label><input id="search" type="search" autocomplete="off" />
-      <nav id="matches" aria-label="Resultados"></nav>
-      <p id="empty" hidden>Nenhuma seção encontrada.</p>
+      <label for="search" data-i18n="paletteSearch">Buscar seção</label><input id="search" type="search" autocomplete="off" />
+      <nav id="matches" aria-label="Resultados" data-i18n-label="paletteResults"></nav>
+      <p id="empty" hidden data-i18n="paletteEmpty">Nenhuma seção encontrada.</p>
     </dialog>
     <script type="module" src="./js/main.js"></script>
   </body>

@@ -29,7 +29,7 @@ export function mountHeroScene(stage) {
     canvas.remove();
     tip.hidden = true;
     stage.classList.remove('is-loading');
-    fallback.querySelector('[data-scene-status]').textContent = 'Cena 3D indisponível.';
+    fallback.querySelector('[data-scene-status]').textContent = stage.dataset.unavailable || 'Cena 3D indisponível.';
     fallback.hidden = false;
   }
 

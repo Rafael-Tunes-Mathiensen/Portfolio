@@ -175,26 +175,37 @@ function setupMotion(container, signal) {
   }, { signal });
 }
 
+let repositoryList;
+// A lista é buscada uma vez por visita, mesmo que as seções sejam renderizadas de novo.
+function loadRepositories(account) {
+  repositoryList ??= (async () => {
+    // The anonymous public listing omits private repositories and needs no token.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3500);
+    try {
+      const response = await fetch(
+        'https://api.github.com/users/' + account + '/repos?per_page=100',
+        { signal: controller.signal, credentials: 'omit' },
+      );
+      const repositories = response.ok ? await response.json() : [];
+      return Array.isArray(repositories) ? repositories : [];
+    } catch {
+      return [];
+    } finally {
+      clearTimeout(timer);
+    }
+  })();
+  return repositoryList;
+}
 async function refreshGitHub(container, account) {
-  // The anonymous public listing omits private repositories and needs no token.
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 3500);
   try {
-    const response = await fetch(
-      'https://api.github.com/users/' + account + '/repos?per_page=100',
-      { signal: controller.signal, credentials: 'omit' },
-    );
-    if (!response.ok) return;
-    const repositories = await response.json();
-    if (!Array.isArray(repositories)) return;
+    const repositories = await loadRepositories(account);
     for (const label of container.querySelectorAll('[data-language]')) {
       const remote = repositories.find((r) => r.name === label.dataset.language);
       if (typeof remote?.language === 'string' && remote.language) label.textContent = remote.language;
     }
   } catch {
     // Os textos verificados do data.js permanecem disponíveis offline.
-  } finally {
-    clearTimeout(timer);
   }
 }
 
